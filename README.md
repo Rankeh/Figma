@@ -80,7 +80,7 @@ Figma es una marca de Figma, Inc. Este proyecto es educativo, no está afiliado 
 
 ## Versión Apple (`apple/`)
 
-Página de narrativa con scroll inspirada en el lenguaje visual de las páginas de producto de Apple. Tiene los mismos contenidos y actividades. Publicada en `https://TU-USUARIO.github.io/NOMBRE-REPO/apple/`.
+Página de narrativa con scroll inspirada en el lenguaje visual de las páginas de producto de Apple. Es la versión elegida para exponer en clase: tiene los mismos contenidos y actividades, salvo el taller práctico en Figma real (no se hace durante la exposición), y no enlaza a las demás versiones. Publicada en `https://TU-USUARIO.github.io/NOMBRE-REPO/apple/`.
 
 - **Tipografía:** la del sistema (San Francisco en Mac, iPhone e iPad) con Inter como alternativa local. SF Pro no se incluye en el proyecto por su licencia. Titulares grandes con tracking ajustado y texto de 17 px.
 - **Estética:** secciones que alternan negro, blanco y gris claro, tarjetas bento de 28 px, botones en píldora azul y barra de navegación translúcida que cambia de tono según la sección.

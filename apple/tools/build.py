@@ -22,6 +22,8 @@ spec.loader.exec_module(sb)
 def slide(sid):
     html = sb.slide_inner(sid)
     for old, new in sb.PATCHES.get(sid, []):
+        if sid == "fuentes":
+            continue  # en esta versión no se enlaza a las demás
         html = html.replace(old, new, 1)
     return html
 
