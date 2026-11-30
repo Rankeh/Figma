@@ -117,9 +117,9 @@
 <body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Figma<b>Lab</b></a>
+      <a class="brand" href="apple/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Figma<b>Lab</b></a>
       <nav class="links" aria-label="Enlaces">
-        <a href="./">Abrir la presentación</a>
+        <a href="apple/">Abrir la presentación</a>
         <a href="PODCAST_GUION.md">Guion en texto</a>
         <a href="GUION_EXPOSICION.md">Guion de la exposición</a>
       </nav>
@@ -130,7 +130,7 @@
       <div>
         <p class="kicker">Preparación de la exposición</p>
         <h1>Cómo dar la clase de <em>Figma</em> sin quedarte en blanco</h1>
-        <p class="lead">Lucía y Marcos repasan, capítulo a capítulo, qué decir, qué analogías usar, qué preguntar a la clase y qué pulsar en la web.</p>
+        <p class="lead">Lucía y Marcos repasan, capítulo a capítulo, qué decir, qué analogías usar, qué preguntar a la clase y qué hacer en la web (versión Apple, la que se usa en clase).</p>
         <div class="meta"><span class="chip g" id="duration">≈ 30 min</span><span class="chip">12 capítulos</span><span class="chip">2 voces</span></div>
       </div>
     </section>
@@ -176,7 +176,7 @@
     </div>
   </div>
 
-  <script src="js/podcast-data.js"></script>
+  <script src="js/podcast-data.js?v=2"></script>
   <script>
   /* =====================================================================
      Reproductor del podcast con la Web Speech API (speechSynthesis).
@@ -190,7 +190,7 @@
     const $ = (s) => document.querySelector(s);
     const DATA = window.PODCAST;
     const synth = window.speechSynthesis;
-    const KEY = 'figmaLab.podcast.v1';
+    const KEY = 'figmaLab.podcast.v2'; // v2: guion adaptado a la versión Apple
     const WPM = 165; // palabras por minuto estimadas a velocidad 1×
 
     // ---- Construye la lista plana de frases ----
