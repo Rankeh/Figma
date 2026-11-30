@@ -599,6 +599,10 @@ input[type="range"] { width: 100%; accent-color: var(--purple); height: 1.4rem; 
   font-weight: 800;
 }
 .cover__lab {
+  /* Margen para que el degradado no recorte la última letra (por el letter-spacing negativo) */
+  display: inline-block;
+  padding: 0 .12em .06em 0;
+  margin-right: -.12em;
   background: linear-gradient(100deg, var(--orange) 0%, var(--coral) 25%, var(--purple) 55%, var(--blue) 80%, var(--green) 100%);
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
@@ -1524,7 +1528,7 @@ input[type="range"] { width: 100%; accent-color: var(--purple); height: 1.4rem; 
 
 .refs-layout { display: grid; grid-template-columns: .85fr 1.15fr; gap: 2rem; flex: 1; align-items: center; }
 .thanks { display: flex; flex-direction: column; align-items: flex-start; }
-.thanks__title { font-size: 5.5rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 1rem; background: linear-gradient(100deg, var(--orange), var(--purple) 50%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.thanks__title { padding: 0 .12em .08em 0; font-size: 5.5rem; font-weight: 800; letter-spacing: -.05em; line-height: 1; margin-top: 1rem; background: linear-gradient(100deg, var(--orange), var(--purple) 50%, var(--blue)); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .thanks__q { font-size: 2rem; font-weight: 600; margin-top: .5rem; }
 .refs { padding: 1.4rem; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
 .refs h3 { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; margin-bottom: .3rem; }
