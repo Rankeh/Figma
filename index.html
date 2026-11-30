@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figma Lab · Del diseño a la realidad</title>
+  <meta name="description" content="Experiencia educativa interactiva sobre Figma: diseño de interfaces, prototipado y trabajo colaborativo. Digitalización · 1º DAM.">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stage">Saltar al contenido</a>
+
+  <!-- =========================================================
+       SPRITE DE ICONOS (inline para que funcione también sin servidor)
+       Todos los iconos usan trazo de 1.8 y esquinas redondeadas.
+       ========================================================= -->
+  <svg class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+    <symbol id="i-notes" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+    <symbol id="i-popout" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-move" viewBox="0 0 24 24"><path d="M5 3l14 7-6.2 1.8L11 18z"/></symbol>
+    <symbol id="i-frame" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M3 8h18M3 16h18"/></symbol>
+    <symbol id="i-rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/></symbol>
+    <symbol id="i-ellipse" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 7V5h14v2M12 5v14M9 19h6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l3.5-1 11-11-2.5-2.5-11 11zM14 6.5L16.5 9"/></symbol>
+    <symbol id="i-comment" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1M3.5 4v4h4M12 8v4l3 2"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18h2"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+    <symbol id="i-component" viewBox="0 0 24 24"><path d="M12 2.5l3.5 3.5L12 9.5 8.5 6zM6 8.5L9.5 12 6 15.5 2.5 12zM18 8.5l3.5 3.5-3.5 3.5-3.5-3.5zM12 14.5l3.5 3.5-3.5 3.5L8.5 18z"/></symbol>
+    <symbol id="i-instance" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/></symbol>
+    <symbol id="i-autolayout" viewBox="0 0 24 24"><rect x="3" y="6" width="7" height="12" rx="1.5"/><rect x="14" y="6" width="7" height="12" rx="1.5"/><path d="M10.5 12h3"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></symbol>
+    <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.3a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 4.8-2.6M19 12.6a10 10 0 0 0-2.6-1.9M2 8.8a15 15 0 0 1 4.3-2.6M22 8.8A15 15 0 0 0 12 5c-.7 0-1.4 0-2 .1M12 20h.01"/></symbol>
+    <symbol id="i-curve" viewBox="0 0 24 24"><path d="M3 20h18M3 20V4M5 18c5 0 6-11 15-12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.9-3M4 4v4h4M4 13a8 8 0 0 0 14.9 3M20 20v-4h-4"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.4A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-paper" viewBox="0 0 24 24"><path d="M6 2.5h9l5 5V21.5H6zM14 2.5v5.5h6M9 13h7M9 17h5"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a5 5 0 0 1-.6-10A6 6 0 0 1 18 9.5a4.5 4.5 0 0 1-.5 9z"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+    <symbol id="i-question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-.9.9-.9 1.6M12 16.8h.01"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4 4 0 0 1 12 7.4a4 4 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1-.8-1.3-.8-2.2 0-.8.7-1.3 1.5-1.3H17a4 4 0 0 0 4-4c0-5-4-9-9-9z"/><circle cx="7.5" cy="11.5" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4v4"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+    <symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5L12 13l8.5-6.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="4" width="6" height="6" rx="1.5"/><rect x="15" y="14" width="6" height="6" rx="1.5"/><path d="M9 7h4a2 2 0 0 1 2 2v5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4L10 14M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L22 20H2z"/><path d="M12 10v4M12 17h.01"/></symbol>
+    <symbol id="i-cursor-fill" viewBox="0 0 24 24"><path d="M4 2.5l15 7.4-6.6 1.9L9.6 18z"/></symbol>
+  </svg>
+
+  <!-- =========================================================
+       BARRA SUPERIOR: marca, capítulo actual y acciones globales
+       ========================================================= -->
+  <header class="topbar">
+    <button class="brand" type="button" data-goto="0" aria-label="Ir a la portada de Figma Lab">
+      <span class="brand__mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand__name">Figma<b>Lab</b></span>
+    </button>
+
+    <div class="topbar__chapter" aria-live="polite">
+      <span class="topbar__num" id="chapterNum">00</span>
+      <span class="topbar__title" id="chapterTitle">Portada</span>
+      <span class="time-chip" title="Tiempo estimado del capítulo">
+        <svg class="ic"><use href="#i-clock"/></svg><span id="chapterTime">1 min</span>
+      </span>
+    </div>
+
+    <nav class="topbar__actions" aria-label="Acciones de la presentación">
+      <button class="icon-btn" type="button" id="btnIndex" aria-haspopup="dialog" aria-controls="indexOverlay" title="Índice (I)">
+        <svg class="ic"><use href="#i-grid"/></svg><span class="icon-btn__label">Índice</span>
+      </button>
+      <button class="icon-btn" type="button" id="btnPresenter" aria-pressed="false" aria-controls="presenter" title="Modo expositor (N)">
+        <svg class="ic"><use href="#i-notes"/></svg><span class="icon-btn__label">Expositor</span>
+      </button>
+      <button class="icon-btn" type="button" id="btnPopout" title="Abrir notas en otra ventana (P)">
+        <svg class="ic"><use href="#i-popout"/></svg><span class="icon-btn__label">2.ª pantalla</span>
+      </button>
+      <button class="icon-btn" type="button" id="btnFullscreen" title="Pantalla completa (F)">
+        <svg class="ic"><use href="#i-expand"/></svg><span class="icon-btn__label">Pantalla completa</span>
+      </button>
+      <button class="icon-btn icon-btn--danger" type="button" id="btnReset" title="Reiniciar presentación y progreso">
+        <svg class="ic"><use href="#i-reset"/></svg><span class="icon-btn__label">Reiniciar</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Barra de progreso global (marcas = inicio de cada capítulo) -->
+  <div class="progress" role="progressbar" aria-label="Progreso de la presentación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+    <div class="progress__bar" id="progressBar"></div>
+    <div class="progress__ticks" id="progressTicks"></div>
+  </div>
+
+  <!-- =========================================================
+       ESCENARIO: cada <section class="slide"> es una diapositiva.
+       data-chapter → capítulo (0 = portada), data-id → ancla de URL.
+       ========================================================= -->
+  <main class="stage" id="stage" tabindex="-1">
+
+    <!-- ================= PORTADA ================= -->
+    <section class="slide slide--cover" data-id="portada" data-chapter="0" data-title="Portada" aria-label="Portada">
+      <div class="cover">
+        <div class="cover__text">
+          <p class="eyebrow"><span class="pulse-dot"></span>Digitalización · 1.º DAM</p>
+          <h1 class="cover__title">Figma <span class="cover__lab">Lab</span></h1>
+          <p class="cover__subtitle">Del diseño a la realidad.</p>
+          <p class="cover__desc">Una clase interactiva sobre diseño de interfaces, prototipado y trabajo colaborativo: de la idea en una servilleta a la pantalla que programas en DAM.</p>
+          <div class="cover__actions">
+            <button class="btn btn--primary" type="button" data-goto="1">Comenzar <svg class="ic"><use href="#i-right"/></svg></button>
+            <button class="btn btn--ghost" type="button" data-open-index><svg class="ic"><use href="#i-grid"/></svg> Ver índice</button>
+          </div>
+          <dl class="cover__meta">
+            <div><dt>8</dt><dd>capítulos</dd></div>
+            <div><dt>~40</dt><dd>minutos</dd></div>
+            <div><dt>12</dt><dd>actividades</dd></div>
+          </dl>
+          <p class="cover__presenter">Presenta:
+            <span id="presenterName" class="editable" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre de quien presenta (editable)">Tu nombre</span>
+            <svg class="ic ic--sm"><use href="#i-pen"/></svg>
+          </p>
+        </div>
+
+        <!-- Composición decorativa que imita un lienzo de diseño -->
+        <div class="cover__art" aria-hidden="true">
+          <div class="art">
+            <div class="art__frame">
+              <span class="art__label">Frame · Inicio</span>
+              <div class="art__app">
+                <div class="art__bar"></div>
+                <div class="art__hero"><span></span><span></span></div>
+                <div class="art__row"><i></i><i></i><i></i></div>
+                <div class="art__list"><b></b><b></b><b></b></div>
+                <div class="art__cta">Empezar</div>
+              </div>
+              <span class="handle h1"></span><span class="handle h2"></span><span class="handle h3"></span><span class="handle h4"></span>
+              <span class="art__size">360 × 640</span>
+            </div>
+            <div class="art__shape art__shape--a"></div>
+            <div class="art__shape art__shape--b"></div>
+            <div class="art__shape art__shape--c"></div>
+            <div class="art__chip"><svg class="ic"><use href="#i-autolayout"/></svg> Auto Layout · 16</div>
+            <div class="art__comp"><svg class="ic"><use href="#i-component"/></svg> Botón / Primario</div>
+            <div class="cursor cursor--purple c-anim-1"><svg><use href="#i-cursor-fill"/></svg><span>Diseño</span></div>
+            <div class="cursor cursor--blue c-anim-2"><svg><use href="#i-cursor-fill"/></svg><span>Desarrollo</span></div>
+            <div class="cursor cursor--green c-anim-3"><svg><use href="#i-cursor-fill"/></svg><span>Tú</span></div>
+          </div>
+        </div>
+      </div>
+      <p class="cover__hint"><kbd>←</kbd> <kbd>→</kbd> para navegar · <kbd>I</kbd> índice · <kbd>N</kbd> notas · <kbd>F</kbd> pantalla completa</p>
+    </section>
+
+    <!-- ================= CAPÍTULO 1 · ¿QUÉ ES FIGMA? ================= -->
+    <section class="slide" data-id="que-es-figma" data-chapter="1" data-title="¿Qué es Figma?">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
+          <h2 class="title">Una herramienta para <span class="hl hl--orange">diseñar</span>, <span class="hl hl--purple">prototipar</span> y <span class="hl hl--blue">colaborar</span> en interfaces digitales.</h2>
+        </header>
+
+        <div class="bento bento--intro">
+          <article class="card card--feature b-span-2">
+            <p class="card__tag">Definición</p>
+            <p class="big-quote">Figma es una plataforma de <strong>diseño de interfaces</strong> que funciona en el <strong>navegador</strong> y permite que varias personas trabajen <strong>a la vez</strong> sobre el mismo archivo.</p>
+            <ul class="flow-chips" aria-label="Para qué sirve">
+              <li style="--c:var(--orange)"><svg class="ic"><use href="#i-pen"/></svg>Diseñar</li>
+              <li style="--c:var(--purple)"><svg class="ic"><use href="#i-play"/></svg>Prototipar</li>
+              <li style="--c:var(--blue)"><svg class="ic"><use href="#i-users"/></svg>Colaborar</li>
+              <li style="--c:var(--green)"><svg class="ic"><use href="#i-code"/></svg>Entregar a desarrollo</li>
+            </ul>
+          </article>
+
+          <article class="card card--icon">
+            <span class="card__icon" style="--c:var(--blue)"><svg class="ic"><use href="#i-monitor"/></svg></span>
+            <h3>En el navegador</h3>
+            <p>Sin instalar nada. También existen aplicaciones de escritorio para Windows y macOS.</p>
+          </article>
+
+          <article class="card card--icon card--live">
+            <span class="card__icon" style="--c:var(--purple)"><svg class="ic"><use href="#i-users"/></svg></span>
+            <h3>Tiempo real</h3>
+            <p>Ves los cursores de tus compañeros mientras diseñan, como en un documento compartido.</p>
+            <div class="mini-cursors" aria-hidden="true">
+              <span class="cursor cursor--purple c-anim-1"><svg><use href="#i-cursor-fill"/></svg><span>Ana</span></span>
+              <span class="cursor cursor--green c-anim-2"><svg><use href="#i-cursor-fill"/></svg><span>Leo</span></span>
+            </div>
+          </article>
+
+          <article class="card card--icon">
+            <span class="card__icon" style="--c:var(--green)"><svg class="ic"><use href="#i-link"/></svg></span>
+            <h3>Una única fuente de verdad</h3>
+            <p>Se comparte un enlace siempre actualizado en vez de enviar archivos por correo.</p>
+          </article>
+
+          <article class="card card--icon">
+            <span class="card__icon" style="--c:var(--coral)"><svg class="ic"><use href="#i-sparkle"/></svg></span>
+            <h3>Ecosistema</h3>
+            <p><b>FigJam</b> (pizarra colaborativa), <b>Dev Mode</b> (inspección para desarrollo), plugins y la <b>Community</b>.</p>
+          </article>
+
+          <article class="card card--timeline-mini">
+            <p class="card__tag">Origen</p>
+            <ol class="mini-tl">
+              <li><b>2012</b><span>Dylan Field y Evan Wallace fundan la empresa.</span></li>
+              <li><b>2016</b><span>Se lanza la versión 1.0 de Figma.</span></li>
+              <li><b>Hoy</b><span>Plan gratuito (Starter) y plan educativo para estudiantes y docentes.</span></li>
+            </ol>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="quien-lo-usa" data-chapter="1" data-title="Quién lo usa y qué resuelve">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
+          <h2 class="title">¿Quién lo usa y qué <span class="hl hl--orange">problemas</span> resuelve?</h2>
+        </header>
+
+        <div class="split split--who">
+          <div class="who">
+            <p class="card__tag">Perfiles que lo utilizan</p>
+            <ul class="who__grid">
+              <li style="--c:var(--orange)"><svg class="ic"><use href="#i-palette"/></svg><b>Diseño UI</b><span>Aspecto visual de las pantallas</span></li>
+              <li style="--c:var(--coral)"><svg class="ic"><use href="#i-heart"/></svg><b>Diseño UX / producto</b><span>Flujos, investigación y pruebas</span></li>
+              <li style="--c:var(--blue)"><svg class="ic"><use href="#i-code"/></svg><b>Desarrollo</b><span>Web, móvil y escritorio</span></li>
+              <li style="--c:var(--purple)"><svg class="ic"><use href="#i-target"/></svg><b>Product managers</b><span>Revisan y priorizan</span></li>
+              <li style="--c:var(--green)"><svg class="ic"><use href="#i-chat"/></svg><b>Marketing y contenido</b><span>Textos, piezas, campañas</span></li>
+              <li style="--c:var(--blue)"><svg class="ic"><use href="#i-book"/></svg><b>Estudiantes y docentes</b><span>Proyectos de clase como este</span></li>
+            </ul>
+          </div>
+
+          <div class="ba" id="beforeAfter">
+            <div class="ba__head">
+              <p class="card__tag">Problemas que resuelve</p>
+              <div class="switch" role="group" aria-label="Comparar antes y con Figma">
+                <button type="button" class="switch__opt is-active" data-ba="before" aria-pressed="true">Antes</button>
+                <button type="button" class="switch__opt" data-ba="after" aria-pressed="false">Con Figma</button>
+              </div>
+            </div>
+            <ul class="ba__list">
+              <li class="ba__row"><span class="ba__before"><code>diseño_final_v3_DEFINITIVO(2).psd</code></span><span class="ba__after"><svg class="ic"><use href="#i-link"/></svg>Un enlace con la versión actual</span></li>
+              <li class="ba__row"><span class="ba__before">Feedback disperso por correo y chats</span><span class="ba__after"><svg class="ic"><use href="#i-comment"/></svg>Comentarios sobre el propio diseño</span></li>
+              <li class="ba__row"><span class="ba__before">El programador mide píxeles «a ojo»</span><span class="ba__after"><svg class="ic"><use href="#i-code"/></svg>Medidas, colores y estilos inspeccionables</span></li>
+              <li class="ba__row"><span class="ba__before">Cada pantalla repite el mismo botón a mano</span><span class="ba__after"><svg class="ic"><use href="#i-component"/></svg>Componentes reutilizables</span></li>
+              <li class="ba__row"><span class="ba__before">Instalar software distinto según el sistema</span><span class="ba__after"><svg class="ic"><use href="#i-monitor"/></svg>Funciona en el navegador</span></li>
+              <li class="ba__row"><span class="ba__before">Imágenes estáticas para enseñar la idea</span><span class="ba__after"><svg class="ic"><use href="#i-play"/></svg>Prototipos que se pueden pulsar</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="ejemplos" data-chapter="1" data-title="Qué se diseña en Figma">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
+          <h2 class="title">¿Qué se diseña en Figma?</h2>
+          <p class="lead">Tres ejemplos construidos con HTML y CSS para esta clase.</p>
+        </header>
+
+        <div class="examples">
+          <!-- Ejemplo 1: app móvil -->
+          <figure class="example">
+            <div class="example__stage">
+              <div class="phone phone--sm">
+                <div class="phone__screen ex-app">
+                  <div class="ex-app__top"><span>Hola, Marta</span><img src="assets/img/avatar.svg" alt="" width="28" height="28"></div>
+                  <div class="ex-app__ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="ring-bg"/><circle cx="18" cy="18" r="15" class="ring-fg" style="stroke-dasharray:66 100"/></svg><b>70%</b><small>semana</small></div>
+                  <div class="ex-app__cards"><span style="--c:var(--orange)">Programación</span><span style="--c:var(--blue)">Bases de datos</span><span style="--c:var(--green)">Lenguajes de marcas</span></div>
+                  <nav class="ex-app__nav"><i class="is-on"></i><i></i><i></i><i></i></nav>
+                </div>
+              </div>
+            </div>
+            <figcaption><span class="badge" style="--c:var(--orange)"><svg class="ic"><use href="#i-phone"/></svg>App móvil</span>Pantallas, navegación inferior, tarjetas y estados de una aplicación.</figcaption>
+          </figure>
+
+          <!-- Ejemplo 2: web -->
+          <figure class="example">
+            <div class="example__stage">
+              <div class="browser">
+                <div class="browser__bar"><i></i><i></i><i></i><span>academia-dam.es</span></div>
+                <div class="browser__body ex-web">
+                  <div class="ex-web__nav"><b>Academia</b><span></span><span></span><span></span><em>Matrícula</em></div>
+                  <div class="ex-web__hero"><div><b></b><b></b><i></i></div><img src="assets/img/paisaje.svg" alt="" width="200" height="120"></div>
+                  <div class="ex-web__cards"><span></span><span></span><span></span></div>
+                </div>
+              </div>
+            </div>
+            <figcaption><span class="badge" style="--c:var(--blue)"><svg class="ic"><use href="#i-monitor"/></svg>Página web</span>Cabecera, secciones, rejillas y versiones para móvil y escritorio.</figcaption>
+          </figure>
+
+          <!-- Ejemplo 3: sistema de diseño -->
+          <figure class="example">
+            <div class="example__stage">
+              <div class="ds">
+                <p class="ds__title">Sistema de diseño</p>
+                <div class="ds__colors">
+                  <span style="--c:#F24E1E">Primario</span><span style="--c:#FF7262">Acento</span><span style="--c:#A259FF">Marca</span><span style="--c:#1ABCFE">Info</span><span style="--c:#0ACF83">Éxito</span>
+                </div>
+                <div class="ds__type"><b class="t1">Aa</b><b class="t2">Aa</b><b class="t3">Aa</b><small>32 · 24 · 16</small></div>
+                <div class="ds__comps">
+                  <span class="ds-btn">Primario</span><span class="ds-btn ds-btn--sec">Secundario</span><span class="ds-btn ds-btn--out">Contorno</span>
+                  <span class="ds-input">Correo electrónico</span><span class="ds-toggle" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+            <figcaption><span class="badge" style="--c:var(--purple)"><svg class="ic"><use href="#i-component"/></svg>Sistema de diseño</span>Colores, tipografías y componentes compartidos por todo el producto.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 2 · DIGITALIZACIÓN ================= -->
+    <section class="slide" data-id="linea-temporal" data-chapter="2" data-title="Evolución del diseño">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">02</span>Figma y la digitalización</p>
+          <h2 class="title">Del papel a la nube: cómo ha cambiado el <span class="hl hl--purple">proceso de diseño</span></h2>
+        </header>
+
+        <div class="timeline" id="timeline">
+          <div class="timeline__track" role="tablist" aria-label="Etapas de la evolución del diseño">
+            <div class="timeline__line"><div class="timeline__fill" id="tlFill"></div></div>
+            <!-- Los nodos se generan con JavaScript a partir de los datos -->
+          </div>
+          <div class="timeline__body">
+            <div class="timeline__visual" id="tlVisual" aria-hidden="true"></div>
+            <div class="timeline__detail" id="tlDetail" role="tabpanel" aria-live="polite"></div>
+          </div>
+          <div class="timeline__controls">
+            <button type="button" class="btn btn--ghost btn--sm" id="tlPrev"><svg class="ic"><use href="#i-left"/></svg>Etapa anterior</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="tlPlay" aria-pressed="false"><svg class="ic"><use href="#i-play"/></svg><span>Reproducir</span></button>
+            <button type="button" class="btn btn--ghost btn--sm" id="tlNext">Etapa siguiente<svg class="ic"><use href="#i-right"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="ventajas-limitaciones" data-chapter="2" data-title="Ventajas y limitaciones">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">02</span>Figma y la digitalización</p>
+          <h2 class="title">Digitalizar el diseño: <span class="hl hl--green">ventajas</span> y <span class="hl hl--coral">limitaciones</span></h2>
+          <p class="lead">Pulsa cada tarjeta para ver un ejemplo concreto.</p>
+        </header>
+
+        <div class="pros-cons">
+          <div class="pros">
+            <p class="col-label col-label--green"><svg class="ic"><use href="#i-check"/></svg>Ventajas</p>
+            <div class="reveal-grid">
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--green)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-zap"/></svg></span>
+                <span class="reveal__title">Productividad</span>
+                <span class="reveal__body">Duplicar una pantalla, cambiar un color en todo el proyecto o probar tres versiones de un botón lleva segundos, no horas.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--green)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-users"/></svg></span>
+                <span class="reveal__title">Colaboración</span>
+                <span class="reveal__body">Diseño, desarrollo y cliente miran el mismo archivo a la vez, cada uno desde su casa.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--green)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-target"/></svg></span>
+                <span class="reveal__title">Menos errores</span>
+                <span class="reveal__body">Nadie trabaja con «la versión antigua»: hay un único archivo y un historial de versiones.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--green)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-refresh"/></svg></span>
+                <span class="reveal__title">Reutilización</span>
+                <span class="reveal__body">Componentes, estilos y bibliotecas compartidas: el mismo botón sirve en 40 pantallas.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--green)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-chat"/></svg></span>
+                <span class="reveal__title">Diseño ↔ desarrollo</span>
+                <span class="reveal__body">El programador consulta medidas, colores, textos y exporta recursos sin pedírselos al diseñador.</span>
+              </button>
+            </div>
+          </div>
+          <div class="cons">
+            <p class="col-label col-label--coral"><svg class="ic"><use href="#i-alert"/></svg>Limitaciones</p>
+            <div class="reveal-grid reveal-grid--cons">
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--coral)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-wifi-off"/></svg></span>
+                <span class="reveal__title">Dependencia tecnológica</span>
+                <span class="reveal__body">Necesita conexión a Internet y depende de un servicio externo: si cambia sus condiciones o precios, te afecta.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--coral)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-shield"/></svg></span>
+                <span class="reveal__title">Privacidad</span>
+                <span class="reveal__body">Los archivos se guardan en servidores de terceros. Hay que revisar permisos de enlaces y no subir datos personales reales.</span>
+              </button>
+              <button type="button" class="reveal" aria-expanded="false" style="--c:var(--coral)">
+                <span class="reveal__icon"><svg class="ic"><use href="#i-curve"/></svg></span>
+                <span class="reveal__title">Curva de aprendizaje</span>
+                <span class="reveal__body">Empezar es fácil, pero dominar componentes, variantes, Auto Layout o variables requiere práctica.</span>
+              </button>
+            </div>
+            <p class="note"><svg class="ic"><use href="#i-info"/></svg>Digitalizar no es solo usar software: implica cambiar cómo se organiza y comunica el equipo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 3 · UI Y UX ================= -->
+    <section class="slide" data-id="ui-ux" data-chapter="3" data-title="UI frente a UX">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">03</span>UI y UX</p>
+          <h2 class="title"><span class="hl hl--blue">UI</span> es lo que ves. <span class="hl hl--coral">UX</span> es lo que vives.</h2>
+        </header>
+
+        <div class="uiux">
+          <article class="uiux__card uiux__card--ui">
+            <p class="card__tag">User Interface</p>
+            <h3>Interfaz de usuario</h3>
+            <p>La capa visual e interactiva: colores, tipografía, iconos, botones, espaciado.</p>
+            <div class="ui-parts" aria-hidden="true">
+              <span class="ui-swatch" style="--c:var(--blue)"></span><span class="ui-swatch" style="--c:var(--purple)"></span><span class="ui-swatch" style="--c:var(--orange)"></span>
+              <span class="ui-type">Aa</span><span class="ui-btn">Botón</span><span class="ui-icon"><svg class="ic"><use href="#i-heart"/></svg></span>
+            </div>
+          </article>
+          <div class="uiux__analogy">
+            <span class="analogy-icon"><svg class="ic"><use href="#i-question"/></svg></span>
+            <p><b>Analogía:</b> en un coche, la UI es el volante, los pedales y el salpicadero. La UX es si conducirlo resulta cómodo, seguro y fácil.</p>
+          </div>
+          <article class="uiux__card uiux__card--ux">
+            <p class="card__tag">User Experience</p>
+            <h3>Experiencia de usuario</h3>
+            <p>Cómo se siente una persona al usar el producto: si logra su objetivo, con cuánto esfuerzo y con qué satisfacción.</p>
+            <ol class="ux-flow" aria-hidden="true"><li>Abrir</li><li>Buscar</li><li>Reservar</li><li class="ok"><svg class="ic"><use href="#i-check"/></svg></li></ol>
+          </article>
+        </div>
+
+        <div class="classify" id="classify">
+          <div class="classify__head">
+            <p class="card__tag">Mini reto · ¿Es UI o UX?</p>
+            <p class="classify__score" aria-live="polite"><span id="classifyScore">0</span>/<span id="classifyTotal">6</span> aciertos</p>
+            <button type="button" class="btn btn--ghost btn--sm" id="classifyReset"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar</button>
+          </div>
+          <ul class="classify__list" id="classifyList"><!-- generado por JS --></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="actividad-ux" data-chapter="3" data-title="Actividad: compara dos interfaces">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">03</span>UI y UX · Actividad</p>
+          <h2 class="title">Misma app, dos diseños. ¿Cuál ofrece <span class="hl hl--coral">mejor experiencia</span>?</h2>
+          <p class="lead">Tarea: reservar una sala de estudio en la biblioteca del instituto. Vota y después revela el análisis.</p>
+        </header>
+
+        <div class="compare" id="compare">
+          <!-- Versión A: visualmente llamativa pero con problemas de usabilidad -->
+          <div class="compare__col">
+            <div class="phone">
+              <div class="phone__screen cmpA">
+                <div class="cmpA__top"><span class="cmpA__icon">☰</span><span class="cmpA__icon">⌂</span><span class="cmpA__icon">✦</span><span class="cmpA__icon">⚙</span></div>
+                <p class="cmpA__title">bibli✦</p>
+                <p class="cmpA__sub">tu espacio, tu ritmo, tu momento</p>
+                <div class="cmpA__field">dd/mm/aaaa</div>
+                <div class="cmpA__field">--:--</div>
+                <div class="cmpA__field">nº</div>
+                <div class="cmpA__field">sala</div>
+                <p class="cmpA__fine">Al continuar aceptas la política de uso de salas y las normas de convivencia del centro educativo.</p>
+                <span class="cmpA__go">→</span>
+                <span class="hotspot" style="top:30%;left:12%">1</span>
+                <span class="hotspot" style="top:5%;left:58%">2</span>
+                <span class="hotspot" style="top:46%;left:80%">3</span>
+                <span class="hotspot" style="bottom:6%;right:28%">4</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn--vote" data-choose="A">Elijo la versión A</button>
+          </div>
+
+          <!-- Panel central de resultados -->
+          <div class="compare__center">
+            <div class="compare__feedback" id="compareFeedback" aria-live="polite">
+              <span class="compare__vs">A <i>vs</i> B</span>
+              <p>Fíjate en: ¿sabes qué hacer en cada paso? ¿Se lee bien? ¿Qué pasa si te equivocas?</p>
+            </div>
+            <button type="button" class="btn btn--ghost btn--sm" id="compareAnalyze" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg><span>Mostrar análisis</span></button>
+            <ol class="compare__analysis" id="compareAnalysis" hidden>
+              <li><b class="tag-a">A1</b>Contraste insuficiente: texto claro sobre degradado claro.</li>
+              <li><b class="tag-a">A2</b>Iconos sin etiqueta: ¿qué hace «✦»?</li>
+              <li><b class="tag-a">A3</b>Campos sin etiqueta: el placeholder desaparece al escribir.</li>
+              <li><b class="tag-a">A4</b>Acción principal pequeña y ambigua (→).</li>
+              <li><b class="tag-b">B1</b>Título que dice qué hacer y en qué paso estás.</li>
+              <li><b class="tag-b">B2</b>Etiquetas visibles y valores por defecto.</li>
+              <li><b class="tag-b">B3</b>Mensaje de ayuda que previene errores.</li>
+              <li><b class="tag-b">B4</b>Botón grande con verbo claro: «Reservar sala».</li>
+            </ol>
+          </div>
+
+          <!-- Versión B: sobria pero clara -->
+          <div class="compare__col">
+            <div class="phone">
+              <div class="phone__screen cmpB">
+                <div class="cmpB__top"><span class="cmpB__back">‹ Inicio</span><span class="cmpB__step">Paso 1 de 2</span></div>
+                <p class="cmpB__title">Reservar sala de estudio</p>
+                <label class="cmpB__label">Fecha<span class="cmpB__field">Hoy, jueves</span></label>
+                <label class="cmpB__label">Hora de inicio<span class="cmpB__field">17:00</span></label>
+                <label class="cmpB__label">Personas<span class="cmpB__field">2 personas</span></label>
+                <p class="cmpB__help"><span>i</span>Puedes reservar hasta 2 horas seguidas.</p>
+                <span class="cmpB__go">Reservar sala</span>
+                <span class="hotspot hotspot--b" style="top:11%;left:6%">1</span>
+                <span class="hotspot hotspot--b" style="top:26%;right:6%">2</span>
+                <span class="hotspot hotspot--b" style="top:70%;left:4%">3</span>
+                <span class="hotspot hotspot--b" style="bottom:8%;right:8%">4</span>
+              </div>
+            </div>
+            <button type="button" class="btn btn--vote" data-choose="B">Elijo la versión B</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 4 · CONOCIENDO FIGMA ================= -->
+    <section class="slide" data-id="interfaz-figma" data-chapter="4" data-title="Simulador de la interfaz">
+      <div class="slide__inner slide__inner--wide">
+        <header class="slide__head slide__head--row">
+          <div>
+            <p class="kicker"><span class="kicker__num">04</span>Conociendo Figma</p>
+            <h2 class="title title--sm">La interfaz de Figma, <span class="hl hl--blue">simplificada</span></h2>
+          </div>
+          <p class="sim-disclaimer"><svg class="ic"><use href="#i-info"/></svg><span>Simulación educativa creada con HTML, CSS y JavaScript. <b>No es el editor real de Figma.</b></span></p>
+        </header>
+
+        <div class="sim-concepts" role="toolbar" aria-label="Conceptos de la interfaz">
+          <button type="button" class="sim-concept" data-concept="toolbar"><svg class="ic"><use href="#i-move"/></svg>Barra de herramientas</button>
+          <button type="button" class="sim-concept" data-concept="layers"><svg class="ic"><use href="#i-layers"/></svg>Capas</button>
+          <button type="button" class="sim-concept" data-concept="canvas"><svg class="ic"><use href="#i-grid"/></svg>Lienzo</button>
+          <button type="button" class="sim-concept" data-concept="properties"><svg class="ic"><use href="#i-notes"/></svg>Propiedades</button>
+          <button type="button" class="sim-concept" data-concept="frame"><svg class="ic"><use href="#i-frame"/></svg>Frames</button>
+          <button type="button" class="sim-concept" data-concept="shapes"><svg class="ic"><use href="#i-rect"/></svg>Formas</button>
+          <button type="button" class="sim-concept" data-concept="text"><svg class="ic"><use href="#i-text"/></svg>Textos</button>
+          <button type="button" class="sim-concept" data-concept="image"><svg class="ic"><use href="#i-image"/></svg>Imágenes</button>
+          <button type="button" class="sim-concept" data-concept="color"><svg class="ic"><use href="#i-palette"/></svg>Colores</button>
+        </div>
+
+        <div class="sim" id="sim">
+          <div class="sim__toolbar" data-area="toolbar">
+            <div class="sim__tools" role="toolbar" aria-label="Herramientas de la simulación">
+              <button type="button" class="sim-tool is-active" data-tool="move" title="Mover (V)" aria-pressed="true"><svg class="ic"><use href="#i-move"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="frame" title="Frame (F)" aria-pressed="false"><svg class="ic"><use href="#i-frame"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="rect" title="Rectángulo (R)" aria-pressed="false"><svg class="ic"><use href="#i-rect"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="ellipse" title="Elipse (O)" aria-pressed="false"><svg class="ic"><use href="#i-ellipse"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="text" title="Texto (T)" aria-pressed="false"><svg class="ic"><use href="#i-text"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="image" title="Imagen" aria-pressed="false"><svg class="ic"><use href="#i-image"/></svg></button>
+              <button type="button" class="sim-tool" data-tool="comment" title="Comentario (C)" aria-pressed="false"><svg class="ic"><use href="#i-comment"/></svg></button>
+            </div>
+            <p class="sim__file"><span>Clase DAM</span> / <b>DAM Planner</b> <em>simulación</em></p>
+            <div class="sim__right">
+              <button type="button" class="sim-tool" id="simReset" title="Restablecer el lienzo de ejemplo"><svg class="ic"><use href="#i-reset"/></svg></button>
+              <span class="sim__avatars" aria-hidden="true"><i style="--c:var(--purple)">A</i><i style="--c:var(--green)">L</i></span>
+              <span class="sim__share">Compartir</span>
+            </div>
+          </div>
+
+          <aside class="sim__layers" data-area="layers" aria-label="Panel de capas">
+            <p class="sim__panel-title">Capas</p>
+            <ul id="simLayers" class="sim-layers"></ul>
+          </aside>
+
+          <div class="sim__canvas" id="simCanvas" data-area="canvas" aria-label="Lienzo de la simulación">
+            <div class="sim__frame-wrap">
+              <button type="button" class="sim__frame-label" id="simFrameLabel">Login</button>
+              <div class="sim__frame" id="simFrame"></div>
+            </div>
+            <p class="sim__hint" id="simHint">Selecciona un elemento o elige una herramienta y haz clic dentro del frame.</p>
+          </div>
+
+          <aside class="sim__props" data-area="properties" aria-label="Panel de propiedades">
+            <div id="simProps"></div>
+          </aside>
+
+          <div class="sim__info" id="simInfo" aria-live="polite">
+            <span class="sim__info-icon"><svg class="ic"><use href="#i-info"/></svg></span>
+            <div><b>Explora la interfaz.</b> Pulsa los conceptos de arriba, las herramientas o cualquier elemento del lienzo.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 5 · COMPONENTES Y AUTO LAYOUT ================= -->
+    <section class="slide" data-id="componentes" data-chapter="5" data-title="Componentes, instancias, variantes y Auto Layout">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">05</span>Componentes y Auto Layout</p>
+          <h2 class="title">Diseñar una vez, <span class="hl hl--purple">reutilizar</span> siempre</h2>
+        </header>
+
+        <div class="bento bento--concepts">
+          <article class="card concept">
+            <div class="concept__visual">
+              <div class="vis-main"><span class="vis-main__tag"><svg class="ic"><use href="#i-component"/></svg>Botón</span><span class="mini-btn">Guardar</span></div>
+            </div>
+            <h3><svg class="ic" style="color:var(--purple)"><use href="#i-component"/></svg>Componente principal</h3>
+            <p>El elemento «molde». Se define una vez y es la referencia de todas sus copias.</p>
+          </article>
+          <article class="card concept">
+            <div class="concept__visual vis-inst">
+              <span class="mini-btn">Guardar</span><span class="mini-btn">Guardar</span><span class="mini-btn">Guardar</span>
+            </div>
+            <h3><svg class="ic" style="color:var(--purple)"><use href="#i-instance"/></svg>Instancia</h3>
+            <p>Cada copia enlazada. Hereda los cambios del principal y admite <b>overrides</b> (cambios locales, como el texto).</p>
+          </article>
+          <article class="card concept">
+            <div class="concept__visual vis-variants">
+              <span class="mini-btn">Primario</span><span class="mini-btn mini-btn--sec">Secundario</span><span class="mini-btn mini-btn--dis">Desactivado</span>
+            </div>
+            <h3><svg class="ic" style="color:var(--purple)"><use href="#i-grid"/></svg>Variantes</h3>
+            <p>Versiones de un mismo componente agrupadas en un <b>component set</b>: tipo, tamaño, estado…</p>
+          </article>
+          <article class="card concept">
+            <div class="concept__visual vis-al">
+              <span></span><span></span><span></span>
+            </div>
+            <h3><svg class="ic" style="color:var(--blue)"><use href="#i-autolayout"/></svg>Auto Layout</h3>
+            <p>Organiza los hijos en fila o columna con espaciado y márgenes. El contenedor se adapta solo.</p>
+          </article>
+          <article class="card card--code b-span-2">
+            <p class="card__tag">Puente con lo que estudias en DAM</p>
+            <div class="bridge">
+              <div><b>Componente</b><span>≈ una <em>clase</em></span></div>
+              <div><b>Instancia</b><span>≈ un <em>objeto</em> de esa clase</span></div>
+              <div><b>Variante</b><span>≈ <em>propiedades / estados</em></span></div>
+              <div><b>Auto Layout</b><span>≈ <em>Flexbox</em> (CSS) o <em>Row / Column</em> (Compose)</span></div>
+            </div>
+            <p class="small muted">Son analogías didácticas: ayudan a entender la idea, no son equivalencias exactas.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="demo-componentes" data-chapter="5" data-title="Demo: componente e instancias">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">05</span>Demo interactiva</p>
+          <h2 class="title">Cambia el <span class="hl hl--purple">componente principal</span>… y mira las instancias</h2>
+        </header>
+
+        <div class="cmp-demo">
+          <div class="panel cmp-controls" aria-label="Propiedades del componente principal">
+            <p class="panel__title"><svg class="ic" style="color:var(--purple)"><use href="#i-component"/></svg>Botón (principal)</p>
+            <label class="field"><span>Texto</span><input type="text" id="cmpText" value="Guardar" maxlength="22" autocomplete="off"></label>
+            <div class="field"><span>Color</span>
+              <div class="swatches" role="radiogroup" aria-label="Color del botón">
+                <button type="button" class="swatch is-active" data-color="#A259FF" style="--c:#A259FF" role="radio" aria-checked="true" aria-label="Morado"></button>
+                <button type="button" class="swatch" data-color="#F24E1E" style="--c:#F24E1E" role="radio" aria-checked="false" aria-label="Naranja"></button>
+                <button type="button" class="swatch" data-color="#1ABCFE" style="--c:#1ABCFE" role="radio" aria-checked="false" aria-label="Azul"></button>
+                <button type="button" class="swatch" data-color="#0ACF83" style="--c:#0ACF83" role="radio" aria-checked="false" aria-label="Verde"></button>
+                <button type="button" class="swatch" data-color="#FF7262" style="--c:#FF7262" role="radio" aria-checked="false" aria-label="Coral"></button>
+              </div>
+            </div>
+            <label class="field"><span>Radio de esquina <output id="cmpRadiusOut">10</output></span><input type="range" id="cmpRadius" min="0" max="28" value="10"></label>
+            <label class="field"><span>Relleno horizontal <output id="cmpPadOut">20</output></span><input type="range" id="cmpPad" min="8" max="40" value="20"></label>
+            <div class="field"><span>Variante</span>
+              <div class="seg" role="radiogroup" aria-label="Variante">
+                <button type="button" class="seg__opt is-active" data-variant="primary" role="radio" aria-checked="true">Primario</button>
+                <button type="button" class="seg__opt" data-variant="secondary" role="radio" aria-checked="false">Secundario</button>
+                <button type="button" class="seg__opt" data-variant="outline" role="radio" aria-checked="false">Contorno</button>
+              </div>
+            </div>
+            <label class="check"><input type="checkbox" id="cmpOverride" checked><span>Override en la instancia 3 (texto «Cancelar»)</span></label>
+          </div>
+
+          <div class="cmp-stage">
+            <div class="cmp-main">
+              <span class="cmp-main__tag"><svg class="ic"><use href="#i-component"/></svg>Componente principal</span>
+              <button type="button" class="dl-btn" tabindex="-1"><span class="dl-btn__label">Guardar</span></button>
+            </div>
+            <div class="cmp-arrow" aria-hidden="true"><span>se propaga a</span><svg class="ic"><use href="#i-down"/></svg></div>
+            <div class="cmp-instances">
+              <div class="cmp-ctx">
+                <p class="cmp-ctx__name"><svg class="ic"><use href="#i-instance"/></svg>Instancia 1 · Formulario</p>
+                <div class="ctx-form"><span></span><span></span><button type="button" class="dl-btn" tabindex="-1"><span class="dl-btn__label">Guardar</span></button></div>
+              </div>
+              <div class="cmp-ctx">
+                <p class="cmp-ctx__name"><svg class="ic"><use href="#i-instance"/></svg>Instancia 2 · Ventana modal</p>
+                <div class="ctx-modal"><b>¿Guardar cambios?</b><small>Tu tarea se actualizará.</small><button type="button" class="dl-btn" tabindex="-1"><span class="dl-btn__label">Guardar</span></button></div>
+              </div>
+              <div class="cmp-ctx">
+                <p class="cmp-ctx__name"><svg class="ic"><use href="#i-instance"/></svg>Instancia 3 · Barra de acciones</p>
+                <div class="ctx-bar"><span class="ctx-bar__t">Editar tarea</span><button type="button" class="dl-btn" data-override="Cancelar" tabindex="-1"><span class="dl-btn__label">Cancelar</span></button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="demo-auto-layout" data-chapter="5" data-title="Demo: Auto Layout">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">05</span>Demo interactiva</p>
+          <h2 class="title"><span class="hl hl--blue">Auto Layout</span>: el diseño se adapta solo</h2>
+        </header>
+
+        <div class="al-demo">
+          <div class="panel al-controls" aria-label="Controles de Auto Layout">
+            <p class="panel__title"><svg class="ic" style="color:var(--blue)"><use href="#i-autolayout"/></svg>Auto Layout</p>
+            <div class="field"><span>Dirección</span>
+              <div class="seg" role="radiogroup" aria-label="Dirección">
+                <button type="button" class="seg__opt is-active" data-dir="row" role="radio" aria-checked="true">→ Horizontal</button>
+                <button type="button" class="seg__opt" data-dir="column" role="radio" aria-checked="false">↓ Vertical</button>
+              </div>
+            </div>
+            <label class="field"><span>Espaciado entre elementos <output id="alGapOut">16</output></span><input type="range" id="alGap" min="0" max="48" value="16"></label>
+            <label class="field"><span>Relleno (padding) <output id="alPadOut">20</output></span><input type="range" id="alPad" min="0" max="48" value="20"></label>
+            <div class="field"><span>Alineación</span>
+              <div class="seg" role="radiogroup" aria-label="Alineación">
+                <button type="button" class="seg__opt" data-align="start" role="radio" aria-checked="false">Inicio</button>
+                <button type="button" class="seg__opt is-active" data-align="center" role="radio" aria-checked="true">Centro</button>
+                <button type="button" class="seg__opt" data-align="end" role="radio" aria-checked="false">Final</button>
+              </div>
+            </div>
+            <label class="field"><span>Texto del botón</span><input type="text" id="alLabel" value="Ver tarea" maxlength="30" autocomplete="off"></label>
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost btn--sm" id="alAdd"><svg class="ic"><use href="#i-plus"/></svg>Añadir</button>
+              <button type="button" class="btn btn--ghost btn--sm" id="alRemove"><svg class="ic"><use href="#i-minus"/></svg>Quitar</button>
+            </div>
+          </div>
+
+          <div class="al-stage">
+            <div class="al-canvas">
+              <span class="al-frame-tag"><svg class="ic"><use href="#i-autolayout"/></svg>Tarjeta · Hug contents</span>
+              <div class="al-frame" id="alFrame">
+                <span class="al-item al-item--chip">BBDD</span>
+                <span class="al-item al-item--text">Entregar práctica</span>
+                <span class="al-item al-item--btn" id="alBtn">Ver tarea</span>
+              </div>
+            </div>
+            <div class="code-box">
+              <div class="code-box__tabs" role="tablist" aria-label="Lenguaje del código equivalente">
+                <button type="button" class="code-tab is-active" data-lang="css" role="tab" aria-selected="true">CSS</button>
+                <button type="button" class="code-tab" data-lang="compose" role="tab" aria-selected="false">Jetpack Compose</button>
+              </div>
+              <pre class="code" aria-live="polite"><code id="alCode"></code></pre>
+              <p class="small muted">Código equivalente aproximado, generado en directo por esta demo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 6 · PROTOTIPADO Y COLABORACIÓN ================= -->
+    <section class="slide" data-id="fidelidad" data-chapter="6" data-title="Wireframe, alta fidelidad y prototipo">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">06</span>Prototipado y colaboración</p>
+          <h2 class="title">De la estructura a la <span class="hl hl--green">interacción</span></h2>
+        </header>
+
+        <div class="fid">
+          <div class="fid__tabs seg seg--lg" role="tablist" aria-label="Nivel de fidelidad">
+            <button type="button" class="seg__opt is-active" data-fid="wire" role="tab" aria-selected="true">1 · Wireframe</button>
+            <button type="button" class="seg__opt" data-fid="hifi" role="tab" aria-selected="false">2 · Alta fidelidad</button>
+            <button type="button" class="seg__opt" data-fid="proto" role="tab" aria-selected="false">3 · Prototipo</button>
+          </div>
+          <div class="fid__body">
+            <div class="fid__stage">
+              <div class="phone">
+                <div class="phone__screen fid-mock is-wire" id="fidMock">
+                  <div class="fm-top"><span class="fm-txt">Hola, Marta</span><span class="fm-avatar"></span></div>
+                  <p class="fm-h fm-txt">Tus asignaturas</p>
+                  <div class="fm-chips"><span class="fm-chip c1 fm-txt">PROG</span><span class="fm-chip c2 fm-txt">BBDD</span><span class="fm-chip c3 fm-txt">LMSGI</span></div>
+                  <p class="fm-h fm-txt">Tareas pendientes</p>
+                  <div class="fm-task fm-hot"><span class="fm-check"></span><span class="fm-txt">Práctica de bucles</span><em class="fm-txt">Vie</em></div>
+                  <div class="fm-task"><span class="fm-check"></span><span class="fm-txt">Modelo E/R</span><em class="fm-txt">Lun</em></div>
+                  <div class="fm-task"><span class="fm-check"></span><span class="fm-txt">Formulario HTML</span><em class="fm-txt">Mié</em></div>
+                  <div class="fm-img"></div>
+                  <span class="fm-fab fm-hot">+</span>
+                </div>
+              </div>
+              <div class="fid__links" aria-hidden="true">
+                <svg viewBox="0 0 120 200" preserveAspectRatio="none"><path d="M0 80 C60 80 60 40 120 40" /><path d="M0 180 C60 180 60 150 120 150"/></svg>
+                <span class="mini-screen">Detalle</span><span class="mini-screen">Nueva tarea</span>
+              </div>
+            </div>
+            <div class="fid__desc" id="fidDesc" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="prototipo" data-chapter="6" data-title="Prototipo navegable">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">06</span>Prototipado · Demo</p>
+          <h2 class="title">Un prototipo que se puede <span class="hl hl--orange">pulsar</span></h2>
+          <p class="lead">Tres pantallas de <b>DAM Planner</b>, la app que diseñaremos en el taller. Úsala como si fuera real.</p>
+        </header>
+
+        <div class="proto">
+          <div class="proto__device">
+            <div class="phone">
+              <div class="phone__screen proto-screens" id="protoPhone">
+                <!-- Pantalla 1 -->
+                <div class="proto-screen is-active" data-screen="login" aria-label="Pantalla de inicio de sesión">
+                  <div class="ps-login">
+                    <span class="ps-logo"><i></i><i></i><i></i><i></i></span>
+                    <p class="ps-h1">DAM Planner</p>
+                    <p class="ps-sub">Organiza tus tareas del ciclo</p>
+                    <div class="ps-input"><svg class="ic"><use href="#i-mail"/></svg>alumno@instituto.es</div>
+                    <div class="ps-input"><svg class="ic"><use href="#i-lock"/></svg>••••••••</div>
+                    <button type="button" class="ps-btn" data-nav="panel">Entrar</button>
+                    <p class="ps-link">¿Has olvidado la contraseña?</p>
+                  </div>
+                </div>
+                <!-- Pantalla 2 -->
+                <div class="proto-screen" data-screen="panel" aria-label="Panel de tareas">
+                  <div class="ps-panel">
+                    <div class="ps-head"><div><small>Jueves</small><p class="ps-h2">Hola, Marta</p></div><img src="assets/img/avatar.svg" alt="" width="34" height="34"></div>
+                    <p class="ps-section">Asignaturas</p>
+                    <div class="ps-subjects">
+                      <span style="--c:var(--orange)"><b>PROG</b><small>3 tareas</small></span>
+                      <span style="--c:var(--blue)"><b>BBDD</b><small>1 tarea</small></span>
+                      <span style="--c:var(--green)"><b>DIGI</b><small>2 tareas</small></span>
+                    </div>
+                    <p class="ps-section">Pendientes</p>
+                    <button type="button" class="ps-task" data-nav="detail"><span class="ps-dot" style="--c:var(--orange)"></span><span><b>Práctica de bucles</b><small>Programación · viernes</small></span><svg class="ic"><use href="#i-right"/></svg></button>
+                    <div class="ps-task"><span class="ps-dot" style="--c:var(--blue)"></span><span><b>Modelo entidad-relación</b><small>Bases de datos · lunes</small></span></div>
+                    <div class="ps-task"><span class="ps-dot" style="--c:var(--green)"></span><span><b>Exposición sobre Figma</b><small>Digitalización · hoy</small></span></div>
+                    <nav class="ps-tabbar"><span class="is-on"><svg class="ic"><use href="#i-home"/></svg></span><span><svg class="ic"><use href="#i-calendar"/></svg></span><span><svg class="ic"><use href="#i-user"/></svg></span></nav>
+                  </div>
+                </div>
+                <!-- Pantalla 3 -->
+                <div class="proto-screen" data-screen="detail" aria-label="Detalle de tarea">
+                  <div class="ps-detail">
+                    <button type="button" class="ps-back" data-nav="back"><svg class="ic"><use href="#i-left"/></svg>Volver</button>
+                    <span class="ps-pill" style="--c:var(--orange)">Programación</span>
+                    <p class="ps-h2">Práctica de bucles</p>
+                    <ul class="ps-meta"><li><svg class="ic"><use href="#i-calendar"/></svg>Entrega: viernes, 23:59</li><li><svg class="ic"><use href="#i-clock"/></svg>Estimado: 2 h</li></ul>
+                    <p class="ps-desc">Resolver 5 ejercicios con <code>for</code> y <code>while</code> en Java y subir el proyecto al aula virtual.</p>
+                    <button type="button" class="ps-btn" id="protoComplete">Marcar como completada</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="proto__side">
+            <div class="flowmap" aria-label="Mapa del flujo del prototipo">
+              <button type="button" class="flow-node is-active" data-goto-screen="login"><span>1</span>Inicio de sesión</button>
+              <span class="flow-arrow" aria-hidden="true"><small>Al pulsar «Entrar»</small><svg class="ic"><use href="#i-right"/></svg></span>
+              <button type="button" class="flow-node" data-goto-screen="panel"><span>2</span>Panel</button>
+              <span class="flow-arrow" aria-hidden="true"><small>Al pulsar una tarea</small><svg class="ic"><use href="#i-right"/></svg></span>
+              <button type="button" class="flow-node" data-goto-screen="detail"><span>3</span>Detalle</button>
+            </div>
+            <div class="interaction-card">
+              <p class="card__tag">Así se define en la pestaña Prototype</p>
+              <dl class="interaction" id="protoInteraction">
+                <div><dt>Desencadenante</dt><dd>On click (al hacer clic)</dd></div>
+                <div><dt>Acción</dt><dd>Navigate to → Panel</dd></div>
+                <div><dt>Animación</dt><dd>Smart animate · 300 ms</dd></div>
+              </dl>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost btn--sm" id="protoHotspots" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg><span>Ver zonas interactivas</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" id="protoRestart"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar prototipo</button>
+            </div>
+            <p class="small muted">Como en Figma, si pulsas fuera de una zona interactiva, las zonas parpadean para indicarte dónde puedes tocar.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="colaboracion" data-chapter="6" data-title="Trabajo colaborativo">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">06</span>Prototipado y colaboración</p>
+          <h2 class="title">Un archivo, <span class="hl hl--blue">todo el equipo</span></h2>
+        </header>
+
+        <div class="bento bento--collab">
+          <!-- Comentarios (interactivo) -->
+          <article class="card collab-comments b-row-2">
+            <h3><svg class="ic" style="color:var(--orange)"><use href="#i-comment"/></svg>Comentarios</h3>
+            <p class="muted small">Se anclan a un punto del diseño. Se pueden responder y resolver.</p>
+            <div class="comment-canvas" aria-hidden="true">
+              <div class="cc-btn">Entrar</div>
+              <span class="cc-pin" id="commentPin">2</span>
+            </div>
+            <ul class="comment-list" id="commentList">
+              <li><span class="avatar" style="--c:var(--purple)">A</span><div><b>Ana · Diseño</b><p>¿Ponemos el botón a todo el ancho?</p></div></li>
+              <li><span class="avatar" style="--c:var(--blue)">D</span><div><b>Dani · Desarrollo</b><p>Sí, y que mida 48 px de alto para que sea fácil de pulsar.</p></div></li>
+            </ul>
+            <form class="comment-form" id="commentForm" autocomplete="off">
+              <label class="sr-only" for="commentInput">Escribe una respuesta</label>
+              <input id="commentInput" type="text" placeholder="Responder…" maxlength="120">
+              <button type="submit" class="btn btn--primary btn--sm">Enviar</button>
+            </form>
+            <button type="button" class="btn btn--ghost btn--sm" id="commentResolve"><svg class="ic"><use href="#i-check"/></svg><span>Resolver hilo</span></button>
+          </article>
+
+          <!-- Multijugador -->
+          <article class="card collab-multi">
+            <h3><svg class="ic" style="color:var(--purple)"><use href="#i-users"/></svg>Edición multijugador</h3>
+            <p class="muted small">Cursores con nombre en tiempo real. También se puede «seguir» a alguien para ver lo que enseña.</p>
+            <div class="multi-canvas" aria-hidden="true">
+              <span class="mc-shape mc1"></span><span class="mc-shape mc2"></span><span class="mc-shape mc3"></span>
+              <span class="cursor cursor--purple c-anim-1"><svg><use href="#i-cursor-fill"/></svg><span>Ana</span></span>
+              <span class="cursor cursor--blue c-anim-2"><svg><use href="#i-cursor-fill"/></svg><span>Dani</span></span>
+              <span class="cursor cursor--orange c-anim-3"><svg><use href="#i-cursor-fill"/></svg><span>Profe</span></span>
+            </div>
+          </article>
+
+          <!-- Historial de versiones (interactivo) -->
+          <article class="card collab-versions">
+            <h3><svg class="ic" style="color:var(--green)"><use href="#i-history"/></svg>Historial de versiones</h3>
+            <div class="versions">
+              <ul class="version-list" role="listbox" aria-label="Versiones guardadas" id="versionList">
+                <li><button type="button" class="version" data-v="1" role="option" aria-selected="false"><b>v1 · Wireframe</b><small>Lunes 10:12</small></button></li>
+                <li><button type="button" class="version" data-v="2" role="option" aria-selected="false"><b>v2 · Colores</b><small>Martes 17:40</small></button></li>
+                <li><button type="button" class="version is-active" data-v="3" role="option" aria-selected="true"><b>v3 · Actual</b><small>Hoy 09:05</small></button></li>
+              </ul>
+              <div class="version-preview v3" id="versionPreview" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            </div>
+          </article>
+
+          <!-- Compartir -->
+          <article class="card collab-share">
+            <h3><svg class="ic" style="color:var(--blue)"><use href="#i-link"/></svg>Compartir con permisos</h3>
+            <ul class="share-list">
+              <li><span class="avatar" style="--c:var(--purple)">A</span>Ana<em>puede editar</em></li>
+              <li><span class="avatar" style="--c:var(--blue)">D</span>Dani<em>puede editar</em></li>
+              <li><span class="avatar" style="--c:var(--green)">C</span>Cliente<em class="ro">puede ver</em></li>
+            </ul>
+          </article>
+
+          <!-- Handoff -->
+          <article class="card collab-dev">
+            <h3><svg class="ic" style="color:var(--coral)"><use href="#i-code"/></svg>Diseño → desarrollo</h3>
+            <p class="muted small">En modo inspección / <b>Dev Mode</b> (según el plan) se consultan medidas, estilos y fragmentos de código de referencia.</p>
+<pre class="code code--sm"><code><span class="tk-c">/* Botón «Entrar» */</span>
+<span class="tk-p">width</span>: 296px;
+<span class="tk-p">height</span>: 48px;
+<span class="tk-p">background</span>: <span class="tk-v">#F24E1E</span>;
+<span class="tk-p">border-radius</span>: 12px;</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="figma-y-dam" data-chapter="6" data-title="Figma y el desarrollo en DAM">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">06</span>Figma y DAM</p>
+          <h2 class="title">Del diseño al <span class="hl hl--green">código</span> que escribes en DAM</h2>
+        </header>
+
+        <ol class="pipeline">
+          <li style="--c:var(--purple)"><span class="pipeline__icon"><svg class="ic"><use href="#i-pen"/></svg></span><b>Diseño</b><small>Pantallas, componentes y prototipo en Figma</small></li>
+          <li style="--c:var(--blue)"><span class="pipeline__icon"><svg class="ic"><use href="#i-eye"/></svg></span><b>Handoff</b><small>Medidas, colores, textos y recursos exportados</small></li>
+          <li style="--c:var(--orange)"><span class="pipeline__icon"><svg class="ic"><use href="#i-code"/></svg></span><b>Desarrollo</b><small>El equipo programa interfaz, lógica y datos</small></li>
+          <li style="--c:var(--green)"><span class="pipeline__icon"><svg class="ic"><use href="#i-users"/></svg></span><b>Pruebas</b><small>Se compara con el diseño y se prueba con usuarios</small></li>
+        </ol>
+
+        <div class="split split--dam">
+          <div class="map-table-wrap">
+            <table class="map-table">
+              <caption class="sr-only">Equivalencias aproximadas entre conceptos de Figma y desarrollo</caption>
+              <thead><tr><th scope="col">En Figma</th><th scope="col">Web (HTML · CSS · JS)</th><th scope="col">Android (Kotlin · Compose)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Frame</th><td>Contenedor <code>&lt;section&gt;</code>, <code>&lt;div&gt;</code></td><td>Pantalla / <code>Box</code></td></tr>
+                <tr><th scope="row">Auto Layout</th><td><code>display: flex</code></td><td><code>Row</code> / <code>Column</code></td></tr>
+                <tr><th scope="row">Componente</th><td>Componente reutilizable (JS, Web Components…)</td><td>Función <code>@Composable</code></td></tr>
+                <tr><th scope="row">Variantes</th><td>Clases o atributos de estado</td><td>Parámetros del composable</td></tr>
+                <tr><th scope="row">Estilos / variables</th><td>Variables CSS <code>--color-primario</code></td><td><code>MaterialTheme</code>, colores del tema</td></tr>
+                <tr><th scope="row">Prototype</th><td>Enlaces y navegación con JS</td><td>Navigation</td></tr>
+              </tbody>
+            </table>
+            <p class="small muted">Otras tecnologías del ciclo también parten de un diseño: JavaFX, .NET MAUI, Flutter, SwiftUI…</p>
+          </div>
+          <aside class="warning">
+            <span class="warning__icon"><svg class="ic"><use href="#i-alert"/></svg></span>
+            <h3>Importante</h3>
+            <p>Figma <b>no convierte automáticamente</b> cualquier diseño en una aplicación funcional.</p>
+            <p>Ofrece información y fragmentos de código como <b>referencia</b>. La lógica, los datos, la seguridad, el rendimiento y la accesibilidad real los implementa el equipo de desarrollo.</p>
+            <p class="warning__foot">Por eso un perfil DAM que entiende el diseño trabaja mejor con diseñadores.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 7 · TALLER ================= -->
+    <section class="slide" data-id="taller" data-chapter="7" data-title="Taller práctico: DAM Planner">
+      <div class="slide__inner">
+        <header class="slide__head slide__head--row">
+          <div>
+            <p class="kicker"><span class="kicker__num">07</span>Taller práctico</p>
+            <h2 class="title title--sm">Diseñamos <span class="hl hl--orange">DAM Planner</span> en Figma real</h2>
+          </div>
+          <div class="ws-top">
+            <div class="ring" id="wsRing" style="--p:0" role="img" aria-label="0 de 12 pasos completados"><span id="wsRingText">0/12</span></div>
+            <a class="btn btn--primary" href="https://www.figma.com/" target="_blank" rel="noopener noreferrer"><svg class="ic"><use href="#i-external"/></svg>Abrir figma.com</a>
+          </div>
+        </header>
+
+        <div class="ws">
+          <div class="ws__list" id="wsList" aria-label="Pasos del taller"><!-- generado por JS --></div>
+          <div class="ws__detail">
+            <div id="wsDetail" aria-live="polite"></div>
+            <div class="ws-preview" id="wsPreview" aria-hidden="true">
+              <div class="wsp wsp--login" data-screen="login">
+                <span class="wsp__name">01 · Login</span>
+                <i class="k-title"></i><i class="k-sub"></i><i class="k-input"></i><i class="k-input"></i><i class="k-btn"></i>
+              </div>
+              <span class="wsp-link wsp-link--1"></span>
+              <div class="wsp wsp--panel" data-screen="panel">
+                <span class="wsp__name">02 · Panel</span>
+                <i class="k-title"></i><i class="k-cards"></i><i class="k-task"></i><i class="k-task"></i><i class="k-task"></i>
+              </div>
+              <span class="wsp-link wsp-link--2"></span>
+              <div class="wsp wsp--detail" data-screen="detail">
+                <span class="wsp__name">03 · Detalle</span>
+                <i class="k-back"></i><i class="k-title"></i><i class="k-meta"></i><i class="k-desc"></i><i class="k-btn"></i>
+              </div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn--primary btn--sm" id="wsDone"><svg class="ic"><use href="#i-check"/></svg><span>Marcar hecho y siguiente</span></button>
+              <button type="button" class="btn btn--ghost btn--sm" id="wsReset"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar pasos</button>
+            </div>
+            <p class="small muted">El taller requiere conexión a Internet y una cuenta de Figma (existe un plan gratuito y otro educativo).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CAPÍTULO 8 · EVALUACIÓN ================= -->
+    <section class="slide" data-id="cuestionario" data-chapter="8" data-title="Cuestionario">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">08</span>Evaluación</p>
+          <h2 class="title">¿Qué hemos aprendido? <span class="hl hl--purple">8 preguntas</span></h2>
+        </header>
+        <div class="quiz" id="quiz" aria-live="polite"><!-- generado por JS --></div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="conclusiones" data-chapter="8" data-title="Conclusiones">
+      <div class="slide__inner">
+        <header class="slide__head">
+          <p class="kicker"><span class="kicker__num">08</span>Conclusiones</p>
+          <h2 class="title">Figma, en <span class="hl hl--orange">tres ideas</span></h2>
+        </header>
+
+        <div class="bento bento--end">
+          <article class="card end-card" style="--c:var(--green)">
+            <h3><svg class="ic"><use href="#i-check"/></svg>Ventajas</h3>
+            <ul>
+              <li>Colaboración en tiempo real desde el navegador.</li>
+              <li>Componentes y Auto Layout: coherencia y rapidez.</li>
+              <li>Prototipos para validar antes de programar.</li>
+              <li>Mejor comunicación diseño ↔ desarrollo.</li>
+            </ul>
+          </article>
+          <article class="card end-card" style="--c:var(--coral)">
+            <h3><svg class="ic"><use href="#i-alert"/></svg>Limitaciones</h3>
+            <ul>
+              <li>Depende de Internet y de un servicio externo.</li>
+              <li>Privacidad: los archivos están en la nube.</li>
+              <li>Curva de aprendizaje en funciones avanzadas.</li>
+              <li>No sustituye a la programación ni a las pruebas reales.</li>
+            </ul>
+          </article>
+          <article class="card end-card" style="--c:var(--blue)">
+            <h3><svg class="ic"><use href="#i-sparkle"/></svg>Aplicaciones profesionales</h3>
+            <ul>
+              <li>Apps móviles, webs y aplicaciones de escritorio.</li>
+              <li>Sistemas de diseño y bibliotecas de componentes.</li>
+              <li>Prototipos para pruebas con usuarios.</li>
+              <li>Pizarras y talleres de ideas con FigJam.</li>
+            </ul>
+          </article>
+          <article class="card card--feature end-quote b-span-3">
+            <p class="big-quote">Diseñar antes de programar <b>ahorra tiempo</b>, reduce errores y pone a las <b>personas usuarias</b> en el centro.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" data-id="fuentes" data-chapter="8" data-title="Fuentes y cierre">
+      <div class="slide__inner">
+        <div class="refs-layout">
+          <div class="thanks">
+            <p class="kicker"><span class="kicker__num">08</span>Cierre</p>
+            <h2 class="thanks__title">¡Gracias!</h2>
+            <p class="thanks__q">¿Preguntas?</p>
+            <span class="brand__mark brand__mark--xl" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <div class="btn-row">
+              <button type="button" class="btn btn--ghost" data-goto="0"><svg class="ic"><use href="#i-home"/></svg>Volver a la portada</button>
+            </div>
+          </div>
+          <div class="refs">
+            <h3><svg class="ic"><use href="#i-book"/></svg>Fuentes y referencias</h3>
+            <p class="small muted">Prioridad a la documentación oficial. Consultadas en noviembre de 2026; las funciones y planes de Figma pueden cambiar.</p>
+            <ul class="ref-list">
+              <li><span class="ref-tag ref-tag--off">Oficial</span><a href="https://help.figma.com/" target="_blank" rel="noopener noreferrer">Figma Help Center</a><small>Documentación de frames, componentes, Auto Layout, prototipos y comentarios.</small></li>
+              <li><span class="ref-tag ref-tag--off">Oficial</span><a href="https://www.figma.com/education/" target="_blank" rel="noopener noreferrer">Figma for Education</a><small>Acceso educativo para estudiantes y docentes.</small></li>
+              <li><span class="ref-tag ref-tag--off">Oficial</span><a href="https://www.figma.com/pricing/" target="_blank" rel="noopener noreferrer">Planes de Figma</a><small>Qué incluye cada plan (Starter, Dev Mode…).</small></li>
+              <li><span class="ref-tag ref-tag--off">Oficial</span><a href="https://www.figma.com/community" target="_blank" rel="noopener noreferrer">Figma Community</a><small>Archivos, plantillas y plugins compartidos.</small></li>
+              <li><span class="ref-tag ref-tag--off">Oficial</span><a href="https://www.figma.com/developers/api" target="_blank" rel="noopener noreferrer">Figma REST API</a><small>Integración de Figma con otras aplicaciones.</small></li>
+              <li><span class="ref-tag">UX</span><a href="https://www.nngroup.com/articles/definition-user-experience/" target="_blank" rel="noopener noreferrer">Nielsen Norman Group · Definition of User Experience</a><small>Definición de UX de Don Norman y Jakob Nielsen.</small></li>
+              <li><span class="ref-tag">Accesibilidad</span><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">W3C · WCAG</a><small>Pautas de accesibilidad (contraste, tamaño de objetivos…).</small></li>
+              <li><span class="ref-tag">Desarrollo</span><a href="https://developer.mozilla.org/es/docs/Web/CSS/CSS_flexible_box_layout/Basic_concepts_of_flexbox" target="_blank" rel="noopener noreferrer">MDN · Flexbox</a><small>Base del paralelismo con Auto Layout.</small></li>
+              <li><span class="ref-tag">Desarrollo</span><a href="https://developer.android.com/develop/ui/compose/layouts/basics" target="_blank" rel="noopener noreferrer">Android Developers · Compose layouts</a><small>Row, Column y Box en Jetpack Compose.</small></li>
+              <li><span class="ref-tag">Diseño</span><a href="https://m3.material.io/" target="_blank" rel="noopener noreferrer">Material Design 3</a><small>Sistema de diseño de Google, con kit para Figma.</small></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       BARRA INFERIOR: navegación por capítulos
+       ========================================================= -->
+  <footer class="bottombar">
+    <button class="nav-btn" type="button" id="btnPrev" aria-label="Diapositiva anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+    <nav class="chapter-dots" id="chapterDots" aria-label="Capítulos"></nav>
+    <p class="counter" aria-live="polite"><span id="slideCounter">01 / 20</span><span class="counter__title" id="slideTitle">Portada</span></p>
+    <button class="nav-btn nav-btn--next" type="button" id="btnNext" aria-label="Diapositiva siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+  </footer>
+
+  <!-- =========================================================
+       PANEL DEL EXPOSITOR (notas + cronómetro)
+       ========================================================= -->
+  <aside class="presenter" id="presenter" aria-label="Notas del expositor" hidden>
+    <div class="presenter__head">
+      <p><svg class="ic"><use href="#i-notes"/></svg>Modo expositor</p>
+      <button type="button" class="icon-btn icon-btn--sq" id="presenterClose" aria-label="Cerrar modo expositor"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="timer">
+      <div><small>Tiempo transcurrido</small><b id="timerElapsed">00:00</b></div>
+      <div><small>Objetivo</small><b>40:00</b></div>
+      <div class="timer__btns">
+        <button type="button" class="icon-btn icon-btn--sq" id="timerToggle" aria-label="Iniciar cronómetro"><svg class="ic"><use href="#i-play"/></svg></button>
+        <button type="button" class="icon-btn icon-btn--sq" id="timerReset" aria-label="Reiniciar cronómetro"><svg class="ic"><use href="#i-reset"/></svg></button>
+      </div>
+    </div>
+    <div class="presenter__body" id="presenterBody"></div>
+    <button type="button" class="btn btn--ghost btn--sm btn--block" id="presenterPopout"><svg class="ic"><use href="#i-popout"/></svg>Abrir en una ventana independiente</button>
+  </aside>
+
+  <!-- =========================================================
+       ÍNDICE (diálogo modal)
+       ========================================================= -->
+  <div class="overlay" id="indexOverlay" role="dialog" aria-modal="true" aria-labelledby="indexTitle" hidden>
+    <div class="overlay__panel">
+      <div class="overlay__head">
+        <h2 id="indexTitle">Índice</h2>
+        <p class="muted small" id="indexSummary"></p>
+        <button type="button" class="icon-btn icon-btn--sq" id="indexClose" aria-label="Cerrar índice"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+      <div class="index-grid" id="indexGrid"></div>
+      <div class="shortcuts">
+        <p><svg class="ic"><use href="#i-keyboard"/></svg>Atajos</p>
+        <span><kbd>←</kbd><kbd>→</kbd> navegar</span>
+        <span><kbd>Inicio</kbd><kbd>Fin</kbd> primera / última</span>
+        <span><kbd>I</kbd> índice</span>
+        <span><kbd>N</kbd> notas</span>
+        <span><kbd>P</kbd> notas en ventana</span>
+        <span><kbd>F</kbd> pantalla completa</span>
+        <span><kbd>Esc</kbd> cerrar</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><p class="noscript">Esta presentación necesita JavaScript activado para funcionar.</p></noscript>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

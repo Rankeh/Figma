@@ -1,0 +1,130 @@
+# Figma Lab · Del diseño a la realidad
+
+Experiencia educativa interactiva para la exposición de **Digitalización** (1.º de DAM) sobre **Figma** como herramienta de digitalización, diseño de interfaces, prototipado y trabajo colaborativo.
+
+Sustituye a una presentación tradicional: 8 capítulos, 20 diapositivas y 12 actividades funcionales, pensadas para una clase de unos 40 minutos en un proyector 16:9.
+
+> Las simulaciones de este proyecto están hechas con HTML, CSS y JavaScript con fines educativos. **No son el editor real de Figma** ni están afiliadas a Figma, Inc.
+
+---
+
+## Cómo ejecutarlo
+
+### Opción 1 · Live Server (VS Code)
+1. Abre la carpeta del proyecto en Visual Studio Code.
+2. Instala la extensión **Live Server**.
+3. Clic derecho sobre `index.html` → **Open with Live Server**.
+
+### Opción 2 · Cualquier servidor estático
+```bash
+python3 -m http.server 5500
+```
+Después abre `http://localhost:5500`.
+
+### Opción 3 · Abrir el archivo directamente
+Haz doble clic en `index.html`. Funciona casi todo; en algunos navegadores el guardado del progreso con `file://` puede estar limitado.
+
+**Sin conexión:** la presentación principal funciona sin Internet, porque todos los recursos son locales (no hay CDN, fuentes externas ni librerías). Solo necesitan conexión el taller en Figma real y los enlaces de las fuentes.
+
+---
+
+## Publicar en GitHub Pages (gratis)
+
+1. Crea un repositorio en GitHub y sube el contenido de esta carpeta (con `index.html` en la raíz).
+2. En el repositorio, ve a **Settings → Pages**.
+3. En **Source**, elige **Deploy from a branch**, rama `main` y carpeta `/ (root)`.
+4. Guarda. En uno o dos minutos la web estará disponible en `https://TU-USUARIO.github.io/NOMBRE-REPO/`.
+
+Todas las rutas son relativas, así que no hace falta configurar nada más.
+
+---
+
+## Estructura
+
+```
+figma-lab/
+├── index.html              # Estructura semántica: 20 diapositivas, índice, panel del expositor
+├── css/
+│   └── styles.css          # Tokens de diseño, componentes, capítulos y responsive
+├── js/
+│   └── app.js              # Navegación, expositor, guardado y todas las actividades
+├── assets/
+│   ├── favicon.svg
+│   └── img/
+│       ├── avatar.svg      # Avatar de ejemplo
+│       └── paisaje.svg     # Ilustración usada como «imagen» en las maquetas
+├── README.md
+└── GUION_EXPOSICION.md     # Guion completo para el expositor
+```
+
+---
+
+## Contenido
+
+| Cap. | Tema | Tiempo | Actividades |
+|---|---|---|---|
+| — | Portada | 1 min | Nombre de quien presenta editable |
+| 01 | ¿Qué es Figma? | 4 min | Interruptor «Antes / Con Figma» |
+| 02 | Figma y la digitalización | 4 min | Línea temporal interactiva con reproducción automática · Tarjetas de ventajas y limitaciones |
+| 03 | UI y UX | 5 min | Reto «¿UI o UX?» con puntuación · Comparar dos interfaces con análisis |
+| 04 | Conociendo Figma | 5 min | Simulador: herramientas, capas, lienzo y propiedades. Se puede crear, seleccionar, arrastrar, editar y borrar |
+| 05 | Componentes y Auto Layout | 6 min | Componente principal → instancias (con override y variantes) · Auto Layout con código CSS y Jetpack Compose en directo |
+| 06 | Prototipado y colaboración | 6 min | Selector wireframe / alta fidelidad / prototipo · Prototipo navegable de 3 pantallas · Comentarios · Historial de versiones |
+| 07 | Taller práctico | 6 min | Guía de 12 pasos para crear **DAM Planner** en Figma real, con lista de pasos completados |
+| 08 | Evaluación y conclusiones | 4 min | Cuestionario de 8 preguntas con corrección, explicación, puntuación y reinicio |
+
+---
+
+## Funcionalidades generales
+
+| Función | Cómo usarla |
+|---|---|
+| Navegar | <kbd>←</kbd> <kbd>→</kbd>, <kbd>Re Pág</kbd> / <kbd>Av Pág</kbd>, botones inferiores o capítulos de la barra inferior |
+| Primera / última diapositiva | <kbd>Inicio</kbd> / <kbd>Fin</kbd> |
+| Índice | Botón **Índice** o tecla <kbd>I</kbd> (marca las diapositivas vistas) |
+| Modo expositor | Botón **Expositor** o <kbd>N</kbd>: notas, pregunta para la clase, demostración, tiempos y cronómetro |
+| Notas en segunda pantalla | Botón **2.ª pantalla** o <kbd>P</kbd>: abre una ventana independiente que se sincroniza y permite avanzar |
+| Pantalla completa | Botón o <kbd>F</kbd> |
+| Cerrar paneles | <kbd>Esc</kbd> |
+| Reiniciar | Botón **Reiniciar**: borra el progreso guardado |
+| Enlace directo | Cada diapositiva tiene su ancla, por ejemplo `#interfaz-figma` |
+
+**Guardado automático (localStorage):** diapositiva actual, diapositivas vistas, cronómetro, nombre de quien presenta, respuestas del reto UI/UX, voto de la comparación, lienzo del simulador, ajustes de las demos, pasos del taller y cuestionario.
+
+**Cronómetro:** arranca solo al salir de la portada. Se puede pausar o reiniciar desde el modo expositor.
+
+> Para usar la ventana de notas, el navegador debe permitir ventanas emergentes para el sitio. Si recargas la página principal, vuelve a pulsar **2.ª pantalla** para reconectarla.
+
+### Uso recomendado con dos pantallas
+1. Duplica o extiende la pantalla con el proyector.
+2. Abre la web en el navegador y pulsa **2.ª pantalla** (<kbd>P</kbd>).
+3. Deja la ventana de notas en tu portátil y la web en el proyector, en pantalla completa (<kbd>F</kbd>).
+4. Puedes avanzar desde cualquiera de las dos ventanas.
+
+---
+
+## Decisiones técnicas
+
+- **HTML5, CSS3 y JavaScript vanilla**, sin dependencias, sin backend y sin servicios de pago.
+- **HTML semántico y accesibilidad:** `main`, `section`, `header`, `nav`, `aside`, `figure`, tablas con `caption` y `scope`, `aria-pressed` / `aria-checked` / `aria-selected` en los controles, `aria-live` en las zonas que cambian, diálogo de índice con foco atrapado, enlace para saltar al contenido, `inert` en las diapositivas ocultas y foco visible.
+- **Movimiento reducido:** se respeta `prefers-reduced-motion`.
+- **Diseño para proyector:** el tamaño base de la tipografía escala con el ancho y el alto de la ventana (`clamp` + `min(vw, vh)`) para aprovechar las pantallas 16:9 sin desbordes. Se ha probado a 1920×1080, 1366×768 y en móvil.
+- **Iconos:** sprite SVG propio en `index.html`, con un trazo coherente. Va dentro del HTML para que funcione también abriendo el archivo directamente.
+- **Tipografía:** pila de fuentes del sistema (Inter, si está instalada; si no, Segoe UI, SF Pro o Roboto) para no depender de Internet.
+- **Marca propia:** el logotipo de Figma Lab son cuatro formas con la paleta indicada. No reproduce el logotipo oficial de Figma.
+
+---
+
+## Personalización rápida
+
+- **Tiempos de los capítulos:** `CHAPTERS` en `js/app.js`.
+- **Notas del expositor:** `NOTES` en `js/app.js` (una entrada por `data-id` de diapositiva).
+- **Preguntas del cuestionario:** `QUIZ` en `js/app.js`.
+- **Pasos del taller:** `WS_STEPS` en `js/app.js`.
+- **Colores:** variables al principio de `css/styles.css`.
+
+---
+
+## Fuentes
+
+Las referencias están en la última diapositiva y dan prioridad a la documentación oficial de Figma (Help Center, Figma for Education, Pricing, Community y REST API). Las funciones y los planes de Figma cambian con frecuencia: revisa la documentación oficial antes de la exposición.
