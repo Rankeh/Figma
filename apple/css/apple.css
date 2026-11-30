@@ -330,3 +330,6 @@ body > .toast { background: rgba(29,29,31,.86); color: #F5F5F7; -webkit-backdrop
 .ap .fid__links { height: 560px; }
 .ap .example__stage { min-height: 420px; }
 @media (max-width: 734px) { .ap .phone { height: 520px; } }
+/* La pila 3D ocupa la misma altura que el panel de capas */
+.ap .l3d { align-items: stretch; }
+.ap .l3d__stage { height: auto; min-height: 540px; }

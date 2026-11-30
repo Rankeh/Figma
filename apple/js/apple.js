@@ -332,6 +332,23 @@
   });
   window.addEventListener('resize', () => { clearTimeout(window.__apR); window.__apR = setTimeout(() => { computeStops(); ST && ST.refresh(); }, 200); });
 
+  /* Escenas fijas: el contenido se escala para caber entero en la altura de la
+     ventana (en portátiles de poca altura se cortaban el título y los paneles) */
+  function fitPins() {
+    $$('.pin__sticky > .slide__inner').forEach((inner) => {
+      const box = inner.parentElement;
+      if (getComputedStyle(box).position !== 'sticky') { inner.style.zoom = ''; return; }
+      inner.style.zoom = '';
+      const avail = box.clientHeight - 24;
+      const need = inner.scrollHeight;
+      if (need > avail) inner.style.zoom = Math.max(0.5, avail / need).toFixed(3);
+    });
+  }
+  fitPins();
+  window.addEventListener('resize', fitPins);
+  window.addEventListener('load', fitPins);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPins);
+
   computeStops();
   onScroll();
   FL.Apple = { goStop, next, prev, get stops() { return stops; }, setPresenting, currentStop };
