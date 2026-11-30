@@ -322,3 +322,11 @@ body > .toast { background: rgba(29,29,31,.86); color: #F5F5F7; -webkit-backdrop
   .gnav__actions { display: none; }
   .hero__lead { font-size: 18px; }
 }
+/* Teléfonos con altura fija: la página se recorre con scroll, así que no deben
+   encogerse con la altura de la ventana (en portátiles el contenido se montaba) */
+.ap .phone { height: 560px; }
+.ap .phone--sm { height: 380px; }
+.ap .compare .phone { height: 540px; }
+.ap .fid__links { height: 560px; }
+.ap .example__stage { min-height: 420px; }
+@media (max-width: 734px) { .ap .phone { height: 520px; } }
