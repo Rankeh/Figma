@@ -5,11 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Figma Lab · Del diseño a la realidad</title>
   <meta name="description" content="Experiencia educativa interactiva sobre Figma: diseño de interfaces, prototipado y trabajo colaborativo. Digitalización · 1º DAM.">
-  <meta name="theme-color" content="#0B0B0F">
+  <meta name="theme-color" content="#F24E1E">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/styles.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=5">
+  <link rel="stylesheet" href="css/tema.css?v=1">
 </head>
-<body>
+<body data-theme="red">
   <a class="skip-link" href="#stage">Saltar al contenido</a>
 
   <!-- =========================================================
@@ -131,7 +132,7 @@
   <main class="stage" id="stage" tabindex="-1">
 
     <!-- ================= PORTADA ================= -->
-    <section class="slide slide--cover" data-id="portada" data-chapter="0" data-title="Portada" aria-label="Portada">
+    <section class="slide slide--cover" data-id="portada" data-chapter="0" data-title="Portada" aria-label="Portada" data-theme="red">
       <div class="cover">
         <div class="cover__text">
           <p class="eyebrow"><span class="pulse-dot"></span>Digitalización · 1.º DAM</p>
@@ -155,6 +156,8 @@
 
         <!-- Composición decorativa que imita un lienzo de diseño -->
         <div class="cover__art" aria-hidden="true">
+          <span class="sticker sticker--round">8 caps<br>~40 min</span>
+          <span class="sticker sticker--tag">12 actividades</span>
           <div class="art">
             <div class="art__frame">
               <span class="art__label">Frame · Inicio</span>
@@ -180,10 +183,12 @@
         </div>
       </div>
       <p class="cover__hint"><kbd>←</kbd> <kbd>→</kbd> para navegar · <kbd>I</kbd> índice · <kbd>N</kbd> notas · <kbd>F</kbd> pantalla completa</p>
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>DISEÑAR ✦ PROTOTIPAR ✦ COLABORAR ✦ PROGRAMAR ✦ DISEÑAR ✦ PROTOTIPAR ✦ COLABORAR ✦ PROGRAMAR ✦&nbsp;</span><span>DISEÑAR ✦ PROTOTIPAR ✦ COLABORAR ✦ PROGRAMAR ✦ DISEÑAR ✦ PROTOTIPAR ✦ COLABORAR ✦ PROGRAMAR ✦&nbsp;</span></div></div>
     </section>
 
     <!-- ================= CAPÍTULO 1 · ¿QUÉ ES FIGMA? ================= -->
-    <section class="slide" data-id="que-es-figma" data-chapter="1" data-title="¿Qué es Figma?">
+    <section class="slide" data-id="que-es-figma" data-chapter="1" data-title="¿Qué es Figma?" data-theme="paper">
+      <span class="bignum" aria-hidden="true">01</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
@@ -242,7 +247,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="quien-lo-usa" data-chapter="1" data-title="Quién lo usa y qué resuelve">
+    <section class="slide" data-id="quien-lo-usa" data-chapter="1" data-title="Quién lo usa y qué resuelve" data-theme="ink">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
@@ -283,7 +288,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="ejemplos" data-chapter="1" data-title="Qué se diseña en Figma">
+    <section class="slide" data-id="ejemplos" data-chapter="1" data-title="Qué se diseña en Figma" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">01</span>¿Qué es Figma?</p>
@@ -344,7 +349,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 2 · DIGITALIZACIÓN ================= -->
-    <section class="slide" data-id="linea-temporal" data-chapter="2" data-title="Evolución del diseño">
+    <section class="slide" data-id="linea-temporal" data-chapter="2" data-title="Evolución del diseño" data-theme="violet">
+      <span class="bignum" aria-hidden="true">02</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">02</span>Figma y la digitalización</p>
@@ -369,7 +375,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="ventajas-limitaciones" data-chapter="2" data-title="Ventajas y limitaciones">
+    <section class="slide" data-id="ventajas-limitaciones" data-chapter="2" data-title="Ventajas y limitaciones" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">02</span>Figma y la digitalización</p>
@@ -434,7 +440,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 3 · UI Y UX ================= -->
-    <section class="slide" data-id="ui-ux" data-chapter="3" data-title="UI frente a UX">
+    <section class="slide" data-id="ui-ux" data-chapter="3" data-title="UI frente a UX" data-theme="blue">
+      <span class="bignum" aria-hidden="true">03</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">03</span>UI y UX</p>
@@ -474,7 +481,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="actividad-ux" data-chapter="3" data-title="Actividad: compara dos interfaces">
+    <section class="slide" data-id="actividad-ux" data-chapter="3" data-title="Actividad: compara dos interfaces" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">03</span>UI y UX · Actividad</p>
@@ -548,7 +555,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 4 · CONOCIENDO FIGMA ================= -->
-    <section class="slide" data-id="interfaz-figma" data-chapter="4" data-title="Simulador de la interfaz">
+    <section class="slide" data-id="interfaz-figma" data-chapter="4" data-title="Simulador de la interfaz" data-theme="ink">
+      <span class="bignum" aria-hidden="true">04</span>
       <div class="slide__inner slide__inner--wide">
         <header class="slide__head slide__head--row">
           <div>
@@ -615,7 +623,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 5 · COMPONENTES Y AUTO LAYOUT ================= -->
-    <section class="slide" data-id="componentes" data-chapter="5" data-title="Componentes, instancias, variantes y Auto Layout">
+    <section class="slide" data-id="componentes" data-chapter="5" data-title="Componentes, instancias, variantes y Auto Layout" data-theme="red">
+      <span class="bignum" aria-hidden="true">05</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">05</span>Componentes y Auto Layout</p>
@@ -665,7 +674,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="demo-componentes" data-chapter="5" data-title="Demo: componente e instancias">
+    <section class="slide" data-id="demo-componentes" data-chapter="5" data-title="Demo: componente e instancias" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">05</span>Demo interactiva</p>
@@ -722,7 +731,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="demo-auto-layout" data-chapter="5" data-title="Demo: Auto Layout">
+    <section class="slide" data-id="demo-auto-layout" data-chapter="5" data-title="Demo: Auto Layout" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">05</span>Demo interactiva</p>
@@ -777,7 +786,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 6 · PROTOTIPADO Y COLABORACIÓN ================= -->
-    <section class="slide" data-id="fidelidad" data-chapter="6" data-title="Wireframe, alta fidelidad y prototipo">
+    <section class="slide" data-id="fidelidad" data-chapter="6" data-title="Wireframe, alta fidelidad y prototipo" data-theme="green">
+      <span class="bignum" aria-hidden="true">06</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">06</span>Prototipado y colaboración</p>
@@ -816,7 +826,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="prototipo" data-chapter="6" data-title="Prototipo navegable">
+    <section class="slide" data-id="prototipo" data-chapter="6" data-title="Prototipo navegable" data-theme="ink">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">06</span>Prototipado · Demo</p>
@@ -898,7 +908,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="colaboracion" data-chapter="6" data-title="Trabajo colaborativo">
+    <section class="slide" data-id="colaboracion" data-chapter="6" data-title="Trabajo colaborativo" data-theme="paper">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">06</span>Prototipado y colaboración</p>
@@ -975,7 +985,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="figma-y-dam" data-chapter="6" data-title="Figma y el desarrollo en DAM">
+    <section class="slide" data-id="figma-y-dam" data-chapter="6" data-title="Figma y el desarrollo en DAM" data-theme="blue">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">06</span>Figma y DAM</p>
@@ -1017,7 +1027,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 7 · TALLER ================= -->
-    <section class="slide" data-id="taller" data-chapter="7" data-title="Taller práctico: DAM Planner">
+    <section class="slide" data-id="taller" data-chapter="7" data-title="Taller práctico: DAM Planner" data-theme="paper">
+      <span class="bignum" aria-hidden="true">07</span>
       <div class="slide__inner">
         <header class="slide__head slide__head--row">
           <div>
@@ -1061,7 +1072,8 @@
     </section>
 
     <!-- ================= CAPÍTULO 8 · EVALUACIÓN ================= -->
-    <section class="slide" data-id="cuestionario" data-chapter="8" data-title="Cuestionario">
+    <section class="slide" data-id="cuestionario" data-chapter="8" data-title="Cuestionario" data-theme="violet">
+      <span class="bignum" aria-hidden="true">08</span>
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">08</span>Evaluación</p>
@@ -1071,7 +1083,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="conclusiones" data-chapter="8" data-title="Conclusiones">
+    <section class="slide" data-id="conclusiones" data-chapter="8" data-title="Conclusiones" data-theme="ink">
       <div class="slide__inner">
         <header class="slide__head">
           <p class="kicker"><span class="kicker__num">08</span>Conclusiones</p>
@@ -1113,7 +1125,7 @@
       </div>
     </section>
 
-    <section class="slide" data-id="fuentes" data-chapter="8" data-title="Fuentes y cierre">
+    <section class="slide" data-id="fuentes" data-chapter="8" data-title="Fuentes y cierre" data-theme="red">
       <div class="slide__inner">
         <div class="refs-layout">
           <div class="thanks">
@@ -1123,6 +1135,7 @@
             <span class="brand__mark brand__mark--xl" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
             <div class="btn-row">
               <button type="button" class="btn btn--ghost" data-goto="0"><svg class="ic"><use href="#i-home"/></svg>Volver a la portada</button>
+              <a class="btn btn--ghost" href="clasica.html"><svg class="ic"><use href="#i-monitor"/></svg>Versión clásica</a>
             </div>
           </div>
           <div class="refs">
@@ -1143,6 +1156,7 @@
           </div>
         </div>
       </div>
+      <div class="marquee" aria-hidden="true"><div class="marquee__track"><span>GRACIAS ✦ FIGMA LAB ✦ DEL DISEÑO A LA REALIDAD ✦ 1.º DAM ✦ GRACIAS ✦ FIGMA LAB ✦ DEL DISEÑO A LA REALIDAD ✦ 1.º DAM ✦&nbsp;</span><span>GRACIAS ✦ FIGMA LAB ✦ DEL DISEÑO A LA REALIDAD ✦ 1.º DAM ✦ GRACIAS ✦ FIGMA LAB ✦ DEL DISEÑO A LA REALIDAD ✦ 1.º DAM ✦&nbsp;</span></div></div>
     </section>
   </main>
 
@@ -1204,6 +1218,6 @@
 
   <noscript><p class="noscript">Esta presentación necesita JavaScript activado para funcionar.</p></noscript>
 
-  <script src="js/app.js?v=4"></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

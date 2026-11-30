@@ -231,6 +231,10 @@
     if (index === current) return;
     const prev = SLIDES[current];
     if (prev && slideLeaveHooks[prev.id]) slideLeaveHooks[prev.id]();
+    // Tema editorial: dirección de la cortina y color de la página
+    $('#stage').dataset.dir = index < current ? 'back' : 'fwd';
+    const theme = SLIDES[index].el.dataset.theme;
+    if (theme) document.body.dataset.theme = theme;
     current = index;
 
     SLIDES.forEach((s) => {

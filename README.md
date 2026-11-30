@@ -39,6 +39,18 @@ Todas las rutas son relativas, así que no hace falta configurar nada más.
 
 ---
 
+## Diseño visual (tema editorial)
+
+La web usa un tema de estilo póster y editorial (`css/tema.css`), cargado encima de `css/styles.css`:
+
+- **Tipografía:** Anton para los titulares condensados en mayúsculas, Instrument Serif en cursiva para las palabras clave e Inter para el texto. Son archivos locales en `assets/fonts/`, con licencia SIL Open Font License, así que funcionan sin conexión.
+- **Color:** cada diapositiva tiene un tema (`data-theme`): papel, tinta o bloques de color de la paleta de Figma. Las barras, el índice y las notas cambian de color con ella.
+- **Movimiento:** transición de cortina entre diapositivas, números de capítulo gigantes en contorno, cintas de texto en movimiento y pegatinas en la portada. Todo se desactiva si el sistema pide reducir el movimiento.
+
+La versión anterior, con fondo oscuro, sigue disponible en `clasica.html`.
+
+---
+
 ## Podcast de preparación
 
 `podcast.html` es un podcast de unos 30 minutos para preparar la exposición. Lucía y Marcos repasan cada capítulo: qué decir, analogías, preguntas para la clase, qué pulsar en la web, respuestas del cuestionario y preguntas difíciles.
@@ -55,13 +67,16 @@ Todas las rutas son relativas, así que no hace falta configurar nada más.
 ```
 figma-lab/
 ├── index.html              # Estructura semántica: 20 diapositivas, índice, panel del expositor
+├── clasica.html            # Versión anterior (tema oscuro)
 ├── podcast.html            # Reproductor del podcast de preparación
 ├── css/
-│   └── styles.css          # Tokens de diseño, componentes, capítulos y responsive
+│   ├── styles.css          # Tokens de diseño, componentes, capítulos y responsive
+│   └── tema.css            # Tema editorial/póster (tipografías, colores, transiciones)
 ├── js/
 │   ├── app.js              # Navegación, expositor, guardado y todas las actividades
 │   └── podcast-data.js     # Guion del podcast (lo usa podcast.html)
 ├── assets/
+│   ├── fonts/              # Anton, Instrument Serif e Inter (OFL)
 │   ├── favicon.svg
 │   └── img/
 │       ├── avatar.svg      # Avatar de ejemplo
