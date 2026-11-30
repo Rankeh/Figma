@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Figma Lab. Del diseño a la realidad.</title>
+  <meta name="description" content="Figma Lab: clase interactiva sobre Figma con narrativa de scroll, 3D y animaciones. Digitalización · 1.º DAM.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <!-- Estilos de las actividades (compartidos) + experiencias de Studio + capa visual de esta versión -->
+  <link rel="stylesheet" href="../css/styles.css?v=6">
+  <link rel="stylesheet" href="../css/tema.css?v=2">
+  <link rel="stylesheet" href="css/experiences.css?v=1">
+  <link rel="stylesheet" href="css/apple.css?v=1">
+</head>
+<!-- ARCHIVO GENERADO por tools/build.py a partir de src/index.src.html. Edita la plantilla, no este archivo. -->
+<body class="ap">
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+<!--SPRITE-->
+
+  <!-- =====================================================================
+       NAVEGACIÓN GLOBAL (translúcida)
+       ===================================================================== -->
+  <nav class="gnav" id="gnav" aria-label="Capítulos">
+    <div class="gnav__in">
+      <a class="gnav__brand" href="#inicio" aria-label="Figma Lab, inicio">
+        <svg viewBox="0 0 38 57" aria-hidden="true"><path fill="currentColor" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19zM19 0h9.5a9.5 9.5 0 0 1 0 19H19zM19 19H9.5a9.5 9.5 0 0 0 0 19H19zM38 28.5a9.5 9.5 0 1 1-19 0 9.5 9.5 0 0 1 19 0zM19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z"/></svg>
+        <span>Figma Lab</span>
+      </a>
+      <ul class="gnav__links" id="gnavLinks">
+        <li><a href="#cap1">Qué es</a></li>
+        <li><a href="#cap2">Digitalización</a></li>
+        <li><a href="#cap3">UI y UX</a></li>
+        <li><a href="#cap4">Interfaz</a></li>
+        <li><a href="#cap5">Componentes</a></li>
+        <li><a href="#cap6">Prototipado</a></li>
+        <li><a href="#cap7">Taller</a></li>
+        <li><a href="#cap8">Evaluación</a></li>
+      </ul>
+      <div class="gnav__actions">
+        <button type="button" class="gnav__icon" id="notesBtn" title="Notas del expositor en otra ventana (N)" aria-label="Notas del expositor"><svg class="ic"><use href="#i-notes"/></svg></button>
+        <button type="button" class="gnav__icon" id="fsBtn" title="Pantalla completa (F)" aria-label="Pantalla completa"><svg class="ic"><use href="#i-expand"/></svg></button>
+        <button type="button" class="pill pill--sm" id="presentBtn" title="Modo presentación (M)">Presentar</button>
+      </div>
+    </div>
+    <div class="gnav__progress"><i id="apBar"></i></div>
+  </nav>
+
+  <main id="ap">
+    <!-- =================================================================
+         HERO
+         ================================================================= -->
+    <section class="hero" id="inicio" data-theme="dark">
+      <div class="hero__sticky">
+        <div class="hero__copy" id="heroCopy" data-stop data-note="portada" data-label="Portada">
+          <p class="eyebrow">Digitalización · 1.º DAM</p>
+          <h1 class="hero__title">Figma Lab</h1>
+          <p class="hero__claim">Del diseño a la realidad.</p>
+        </div>
+        <div class="hero__stage" id="heroStage" aria-hidden="true">
+          <div class="hero__glow"></div>
+          <div class="hero__fallback" id="heroFallback">
+            <svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z"/></svg>
+          </div>
+        </div>
+        <div class="hero__foot" id="heroFoot">
+          <p class="hero__lead">Una clase sobre diseño de interfaces, prototipado y trabajo colaborativo.<br>Pensada para verse. Y para tocarse.</p>
+          <div class="hero__ctas">
+            <a class="pill" href="#cap1">Empezar la clase</a>
+            <a class="link-more" href="#cap1" id="chaptersLink">Ver los capítulos</a>
+          </div>
+          <p class="hero__presenter">Presenta <span id="presenterName" class="editable" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre de quien presenta (editable)">Tu nombre</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datos clave -->
+    <section class="stats" data-theme="dark" data-stop data-note="stats" data-label="La clase en cifras">
+      <div class="wrap">
+        <p class="eyebrow">La clase, en cifras.</p>
+        <ul class="stats__list">
+          <li><b data-count="8">0</b><span>capítulos</span></li>
+          <li><b data-count="40" data-prefix="~">0</b><span>minutos</span></li>
+          <li><b data-count="15">0</b><span>actividades</span></li>
+          <li><b data-count="1">0</b><span>archivo compartido</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 1 · ¿QUÉ ES FIGMA?
+         ================================================================= -->
+    <section class="chapter" id="cap1" data-theme="light">
+      <header class="ch-head wrap" data-stop data-note="que-es-figma" data-label="¿Qué es Figma?">
+        <p class="eyebrow eyebrow--c" style="--c:#F24E1E">Capítulo 1 · ¿Qué es Figma?</p>
+        <h2 class="mega"><span data-word style="--c:#F24E1E">Diseña.</span> <span data-word style="--c:#A259FF">Prototipa.</span> <span data-word style="--c:#1ABCFE">Colabora.</span> <span data-word style="--c:#0ACF83">Entrega.</span></h2>
+        <p class="scrub-text" data-scrub-text>Figma es una plataforma de diseño de interfaces que funciona en el navegador. Varias personas trabajan a la vez sobre el mismo archivo, con un único enlace siempre actualizado, desde el primer boceto hasta la entrega a quien programa.</p>
+      </header>
+      <div class="bento-ap wrap">
+        <article class="tile tile--wide tile--dark">
+          <p class="tile__k">En el navegador</p>
+          <h3>Sin instalar nada.</h3>
+          <p>Se abre como una web. También hay aplicaciones de escritorio para Windows y macOS.</p>
+          <div class="tile__browser" aria-hidden="true"><span class="tb-bar"><i></i><i></i><i></i><em>figma.com/design</em></span><span class="tb-body"><i class="a"></i><i class="b"></i><i class="c"></i></span></div>
+        </article>
+        <article class="tile tile--live">
+          <p class="tile__k">Tiempo real</p>
+          <h3>Cursores con nombre.</h3>
+          <p>Ves a tus compañeros diseñar en directo.</p>
+          <div class="tile__cursors" aria-hidden="true">
+            <span class="cursor cursor--purple c-anim-1"><svg><use href="#i-cursor-fill"/></svg><span>Ana</span></span>
+            <span class="cursor cursor--green c-anim-2"><svg><use href="#i-cursor-fill"/></svg><span>Leo</span></span>
+          </div>
+        </article>
+        <article class="tile">
+          <p class="tile__k">Una única fuente de verdad</p>
+          <h3>Un enlace.<br>Siempre al día.</h3>
+          <svg class="tile__glyph" aria-hidden="true"><use href="#i-link"/></svg>
+        </article>
+        <article class="tile tile--num">
+          <p class="tile__k">Origen</p>
+          <p class="tile__big">2012</p>
+          <p>Dylan Field y Evan Wallace fundan la empresa. La versión 1.0 llega en 2016.</p>
+        </article>
+        <article class="tile tile--wide">
+          <p class="tile__k">Ecosistema</p>
+          <h3>FigJam. Dev Mode. Community.</h3>
+          <p>Pizarra colaborativa, inspección para desarrollo y miles de plantillas y plugins compartidos. Hay plan gratuito y plan educativo.</p>
+        </article>
+      </div>
+      <div class="ap-block" data-stop data-note="quien-lo-usa" data-label="Quién lo usa"><!--SLIDE:quien-lo-usa--></div>
+      <div class="ap-block" data-stop data-note="ejemplos" data-label="Qué se diseña"><!--SLIDE:ejemplos--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 2 · DIGITALIZACIÓN (escena fija con scroll)
+         ================================================================= -->
+    <section class="chapter" id="cap2" data-theme="dark">
+      <header class="ch-head wrap" data-stop data-note="evolucion" data-label="Del papel a la app">
+        <p class="eyebrow eyebrow--c" style="--c:#FF7262">Capítulo 2 · Figma y la digitalización</p>
+        <h2 class="mega">Del papel a la app.<br><span class="grad">En un solo gesto.</span></h2>
+        <p class="lead-ap">Sigue bajando: el mismo diseño pasa por cinco fases.</p>
+      </header>
+      <div class="pin" id="pinEvo" data-stops="5" data-note="evolucion" data-label="Evolución">
+        <div class="pin__sticky">
+          <!--FRAME:evolucion-->
+        </div>
+      </div>
+      <div class="ap-block" data-stop data-note="ventajas-limitaciones" data-label="Ventajas y limitaciones"><!--SLIDE:ventajas-limitaciones--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 3 · UI Y UX
+         ================================================================= -->
+    <section class="chapter" id="cap3" data-theme="gray">
+      <header class="ch-head wrap" data-stop data-note="ui-ux" data-label="UI y UX">
+        <p class="eyebrow eyebrow--c" style="--c:#A259FF">Capítulo 3 · UI y UX</p>
+        <h2 class="mega">Lo que ves.<br><span class="grad grad--uiux">Lo que vives.</span></h2>
+      </header>
+      <div class="ap-block" data-note="ui-ux"><!--SLIDE:ui-ux--></div>
+      <div class="ap-block" data-stop data-note="laboratorio-ux" data-label="Laboratorio UX"><!--FRAME:laboratorio-ux--></div>
+      <div class="ap-block" data-stop data-note="actividad-ux" data-label="Compara dos interfaces"><!--SLIDE:actividad-ux--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 4 · CONOCIENDO FIGMA
+         ================================================================= -->
+    <section class="chapter" id="cap4" data-theme="dark">
+      <header class="ch-head wrap" data-stop data-note="interfaz-figma" data-label="El editor">
+        <p class="eyebrow eyebrow--c" style="--c:#1ABCFE">Capítulo 4 · Conociendo Figma</p>
+        <h2 class="mega">Un editor entero.<br><span class="grad grad--blue">En tus manos.</span></h2>
+      </header>
+      <div class="ap-block ap-block--wide" data-note="interfaz-figma"><!--SLIDE:interfaz-figma--></div>
+      <div class="pin pin--short" id="pinLayers" data-stops="3" data-note="capas-3d" data-label="Capas en profundidad">
+        <div class="pin__sticky">
+          <!--FRAME:capas-3d-->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 5 · COMPONENTES Y AUTO LAYOUT
+         ================================================================= -->
+    <section class="chapter" id="cap5" data-theme="light">
+      <header class="ch-head wrap" data-stop data-note="componentes" data-label="Componentes">
+        <p class="eyebrow eyebrow--c" style="--c:#0ACF83">Capítulo 5 · Componentes y Auto Layout</p>
+        <h2 class="mega">Diseña una vez.<br><span class="grad grad--green">Úsalo mil.</span></h2>
+      </header>
+      <div class="ap-block" data-note="componentes"><!--SLIDE:componentes--></div>
+      <div class="ap-block" data-stop data-note="demo-componentes" data-label="Componente e instancias"><!--SLIDE:demo-componentes--></div>
+      <div class="ap-block" data-stop data-note="demo-auto-layout" data-label="Auto Layout"><!--SLIDE:demo-auto-layout--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 6 · PROTOTIPADO Y COLABORACIÓN
+         ================================================================= -->
+    <section class="chapter" id="cap6" data-theme="dark">
+      <header class="ch-head wrap" data-stop data-note="fidelidad" data-label="Prototipado">
+        <p class="eyebrow eyebrow--c" style="--c:#F24E1E">Capítulo 6 · Prototipado y colaboración</p>
+        <h2 class="mega">Pruébalo.<br><span class="grad">Antes de programarlo.</span></h2>
+      </header>
+      <div class="ap-block" data-note="fidelidad"><!--SLIDE:fidelidad--></div>
+      <div class="ap-block" data-stop data-note="prototipo" data-label="Modo Prototype" id="protoBlock"><!--FRAME:prototipo--></div>
+      <div class="ap-block" data-stop data-note="colaboracion" data-label="Sesión colaborativa"><!--FRAME:colaboracion--></div>
+      <div class="ap-block" data-stop data-note="figma-y-dam" data-label="Figma y DAM"><!--SLIDE:figma-y-dam--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 7 · TALLER
+         ================================================================= -->
+    <section class="chapter" id="cap7" data-theme="gray">
+      <header class="ch-head wrap" data-stop data-note="taller" data-label="Taller">
+        <p class="eyebrow eyebrow--c" style="--c:#FF7262">Capítulo 7 · Taller práctico</p>
+        <h2 class="mega">Ahora, <span class="grad">en Figma de verdad.</span></h2>
+      </header>
+      <div class="ap-block" data-note="taller"><!--SLIDE:taller--></div>
+    </section>
+
+    <!-- =================================================================
+         CAPÍTULO 8 · EVALUACIÓN Y CIERRE
+         ================================================================= -->
+    <section class="chapter" id="cap8" data-theme="light">
+      <header class="ch-head wrap" data-stop data-note="cuestionario" data-label="Cuestionario">
+        <p class="eyebrow eyebrow--c" style="--c:#A259FF">Capítulo 8 · Evaluación y conclusiones</p>
+        <h2 class="mega">Ocho preguntas.<br><span class="grad grad--uiux">Una nota.</span></h2>
+      </header>
+      <div class="ap-block" data-note="cuestionario"><!--SLIDE:cuestionario--></div>
+    </section>
+    <section class="chapter" data-theme="dark">
+      <div class="ap-block" data-stop data-note="conclusiones" data-label="Conclusiones"><!--SLIDE:conclusiones--></div>
+    </section>
+    <section class="chapter chapter--end" data-theme="light">
+      <div class="ap-block" data-stop data-note="fuentes" data-label="Fuentes y cierre"><!--SLIDE:fuentes--></div>
+    </section>
+  </main>
+
+  <footer class="ap-foot" data-theme="gray">
+    <div class="wrap">
+      <p>Proyecto educativo de Digitalización (1.º DAM). Figma es una marca de Figma, Inc.; esta web no está afiliada a Figma ni es su editor. El diseño se inspira en el lenguaje visual de las páginas de producto modernas; no es una web oficial de ninguna empresa.</p>
+      <p class="ap-foot__links"><a href="../">Versión póster</a><a href="../studio/">Figma Lab Studio</a><a href="../clasica.html">Versión clásica</a><a href="../podcast.html">Podcast de preparación</a></p>
+    </div>
+  </footer>
+
+  <!-- Indicador del modo presentación -->
+  <div class="present-hud" id="presentHud" aria-live="polite">
+    <span id="hudCount">1 / 1</span><b id="hudLabel">Portada</b>
+    <button type="button" id="hudExit" aria-label="Salir del modo presentación">Salir · Esc</button>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Esta experiencia necesita JavaScript.</p></noscript>
+
+  <script>window.FL_STORAGE_KEY = 'figmaLab.apple.v1'; window.FL_VENDOR = '../studio/vendor/';</script>
+  <script src="../studio/vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="../studio/js/data.js?v=2"></script>
+  <script src="../studio/js/activities.js?v=2"></script>
+  <script src="../studio/js/experiences.js?v=2"></script>
+  <script src="../studio/js/logo3d.js?v=2"></script>
+  <script src="js/apple.js?v=1"></script>
+</body>
+</html>

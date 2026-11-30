@@ -25,7 +25,7 @@
     if (loading) return loading;
     loading = new Promise((resolve, reject) => {
       const s = document.createElement('script');
-      s.src = 'vendor/three.min.js';
+      s.src = (window.FL_VENDOR || 'vendor/') + 'three.min.js';
       s.async = true;
       s.onload = () => (window.THREE ? resolve(window.THREE) : reject(new Error('THREE no disponible')));
       s.onerror = () => reject(new Error('No se pudo cargar Three.js'));
@@ -80,7 +80,10 @@
       geo.translate(0, 0, -2.5);
       geo.computeBoundingBox();
       const c = new THREE.Vector3(); geo.boundingBox.getCenter(c);
-      const mat = new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.32, metalness: 0.06 });
+      // Acabado brillante opcional (laca con capa transparente) para planos de «producto»
+      const mat = opts.glossy
+        ? new THREE.MeshPhysicalMaterial({ color: p.color, roughness: 0.22, metalness: 0.0, clearcoat: 1, clearcoatRoughness: 0.12 })
+        : new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.32, metalness: 0.06 });
       const mesh = new THREE.Mesh(geo, mat);
       mesh.userData = { center: c, i };
       group.add(mesh);
@@ -143,6 +146,7 @@
     return {
       resume, pause, renderOnce,
       setExplode(v) { explodeTarget = v; idleTime = 0; if (!running) { explode = v; renderOnce(); } },
+      setRotation(x, y) { rot.tx = x; rot.ty = y; idleTime = -1e9; if (!running) { rot.x = x; rot.y = y; renderOnce(); } },
       reset() { rot.tx = -0.25; rot.ty = 0.55; explodeTarget = 0; idleTime = 0; },
       spin(turns) { rot.ty += Math.PI * 2 * turns; },
       dispose() {

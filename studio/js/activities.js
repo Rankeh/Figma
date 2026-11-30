@@ -19,7 +19,8 @@
   /* Almacenamiento: todo el progreso vive en una única clave.
      Se envuelve en try/catch porque localStorage puede no estar disponible
      (modo privado, file:// en algunos navegadores...). */
-  const STORAGE_KEY = 'figmaLab.studio.v1';
+  // Cada versión de la web guarda su progreso por separado
+  const STORAGE_KEY = window.FL_STORAGE_KEY || 'figmaLab.studio.v1';
   const storage = {
     load() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch (e) { return {}; } },
     save(data) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { /* sin persistencia */ } },

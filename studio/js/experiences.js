@@ -330,6 +330,8 @@
     });
     hooks.enter.prototipo = () => { requestAnimationFrame(draw); };
     FL.drawNoodles = draw;
+    // Permite que otra versión (Apple) gire el teléfono con el scroll
+    FL.setPhoneRotation = (ry, rx) => { rot.ry = ry; rot.rx = rx; applyRot(); };
     applyRot();
     setTimeout(draw, 300);
   })();

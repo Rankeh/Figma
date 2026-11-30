@@ -78,6 +78,28 @@ Figma es una marca de Figma, Inc. Este proyecto es educativo, no está afiliado 
 
 ---
 
+## Versión Apple (`apple/`)
+
+Página de narrativa con scroll inspirada en el lenguaje visual de las páginas de producto de Apple. Tiene los mismos contenidos y actividades. Publicada en `https://TU-USUARIO.github.io/NOMBRE-REPO/apple/`.
+
+- **Tipografía:** la del sistema (San Francisco en Mac, iPhone e iPad) con Inter como alternativa local. SF Pro no se incluye en el proyecto por su licencia. Titulares grandes con tracking ajustado y texto de 17 px.
+- **Estética:** secciones que alternan negro, blanco y gris claro, tarjetas bento de 28 px, botones en píldora azul y barra de navegación translúcida que cambia de tono según la sección.
+- **Movimiento (GSAP + ScrollTrigger):**
+  - Hero con el logotipo 3D brillante (Three.js), que gira y se separa en piezas al bajar.
+  - Titulares que se encienden y texto que se ilumina palabra a palabra.
+  - Cifras que cuentan hacia arriba.
+  - Escenas fijas en las que el scroll hace avanzar la evolución del diseño y separa las capas en 3D.
+  - El teléfono 3D gira al entrar en pantalla.
+- **Para dar clase:**
+  - Las flechas ← → avanzan parada a parada, también dentro de las escenas fijas.
+  - El modo presentación (M o «Presentar») activa también ↑ ↓, Espacio y Av Pág.
+  - F pone pantalla completa y N abre las notas del expositor, con la siguiente parada y un cronómetro.
+- **Accesibilidad y rendimiento:** con `prefers-reduced-motion` no hay escenas fijas ni animaciones de scroll. Sin WebGL se muestra un logotipo SVG. El 3D solo se dibuja mientras el hero está en pantalla.
+
+Reutiliza el código de Studio (`studio/js`, `studio/vendor`). Para regenerarla: `cd apple && python3 tools/build.py`.
+
+---
+
 ## Podcast de preparación
 
 `podcast.html` es un podcast de unos 30 minutos para preparar la exposición. Lucía y Marcos repasan cada capítulo: qué decir, analogías, preguntas para la clase, qué pulsar en la web, respuestas del cuestionario y preguntas difíciles.
@@ -96,6 +118,7 @@ figma-lab/
 ├── index.html              # Estructura semántica: 20 diapositivas, índice, panel del expositor
 ├── clasica.html            # Versión anterior (tema oscuro)
 ├── studio/                 # Figma Lab Studio: versión inmersiva tipo editor (ver sección propia)
+├── apple/                  # Versión con narrativa de scroll estilo página de producto
 ├── podcast.html            # Reproductor del podcast de preparación
 ├── css/
 │   ├── styles.css          # Tokens de diseño, componentes, capítulos y responsive

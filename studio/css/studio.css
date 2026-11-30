@@ -652,3 +652,4 @@ html.is-perf .evo-ripple, html.is-perf .cmp-line { animation: none; }
 .pf-screen.flow-node .pf-mini { background: #fff; }
 .pf-screen.flow-node.is-active .pf-screen__name { color: #0D99FF; }
 .frame .thanks__title { font-family: var(--ui-font); font-weight: 800; letter-spacing: -.05em; text-transform: none; font-size: 7rem; }
+.pf-screen.flow-node.is-active .pf-mini, .pf-screen.flow-node .pf-mini { background: #fff; }
