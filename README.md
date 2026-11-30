@@ -51,6 +51,33 @@ La versión anterior, con fondo oscuro, sigue disponible en `clasica.html`.
 
 ---
 
+## Figma Lab Studio (`studio/`)
+
+Versión inmersiva en la que la clase parece un archivo de Figma: **«FIGMA LAB — Del diseño a la realidad.fig»**. Tiene los mismos contenidos, actividades, cuestionario y notas que la versión clásica.
+
+Publicada en `https://TU-USUARIO.github.io/NOMBRE-REPO/studio/`.
+
+**Qué incluye**
+- **Interfaz tipo editor:** barra superior con el archivo, modos y avatares; panel de páginas (capítulos), capas (generadas a partir del contenido real) y recursos; panel derecho contextual con las pestañas Diseño, Prototipo e Inspección (CSS leído de los estilos reales); barra de herramientas flotante; zoom y minimapa.
+- **Lienzo infinito:** arrastrar para desplazarse, Ctrl + rueda (o pellizco) para hacer zoom centrado en el cursor, Espacio + arrastrar, vista general (⇧1), ajuste al frame (⇧2), vuelos de cámara entre frames, selección de frames y capas con medidas y guías, y comentarios anclados al lienzo (C).
+- **Intro cinematográfica** (GSAP): el cursor dibuja las piezas del logotipo, se ensamblan, aparecen la selección y las guías, se despliega la interfaz, el logotipo gana profundidad 3D y la cámara se aleja hasta mostrar el proyecto entero. Se salta con Esc.
+- **Experiencias nuevas:** evolución del papel a la app con un deslizador, laboratorio de UI/UX con contraste WCAG medido de verdad, capas en 3D (vista explosionada), editor educativo con deshacer/rehacer y orden de capas, conexiones animadas entre componente e instancias, Auto Layout con Hug/Fijo/Fill, modo Prototype con conexiones y teléfono 3D, y sesión colaborativa simulada (identificada como simulación).
+- **3D:** logotipo de 5 piezas con Three.js, que se carga solo cuando hace falta y que se puede girar y separar; capas, teléfono y transiciones con CSS 3D.
+- **Modos:** Editor y Presentación (tecla M). La presentación oculta los paneles, encuadra cada frame, se maneja con las flechas y tiene progreso y pantalla completa. Las notas del expositor (tecla N) se abren en otra ventana con cronómetro y vista previa del siguiente frame.
+- **Rendimiento:** dependencias locales en `studio/vendor/` (GSAP 3.12.5 y Three.js r149, licencia MIT); resolución 3D limitada; animaciones pausadas fuera de pantalla; modo rendimiento en el menú; respeta `prefers-reduced-motion` (sin intro ni vuelos); alternativa SVG si no hay WebGL.
+
+**Editar el contenido:** `studio/index.html` se genera. Edita `studio/src/index.src.html` o `studio/src/frames.src.html` y ejecuta:
+
+```bash
+cd studio && python3 tools/build.py
+```
+
+Los frames reutilizados toman su contenido de `clasica.html`, así que un cambio de texto en la versión clásica se refleja en Studio al volver a construir.
+
+Figma es una marca de Figma, Inc. Este proyecto es educativo, no está afiliado a la empresa y no es el editor real.
+
+---
+
 ## Podcast de preparación
 
 `podcast.html` es un podcast de unos 30 minutos para preparar la exposición. Lucía y Marcos repasan cada capítulo: qué decir, analogías, preguntas para la clase, qué pulsar en la web, respuestas del cuestionario y preguntas difíciles.
@@ -68,6 +95,7 @@ La versión anterior, con fondo oscuro, sigue disponible en `clasica.html`.
 figma-lab/
 ├── index.html              # Estructura semántica: 20 diapositivas, índice, panel del expositor
 ├── clasica.html            # Versión anterior (tema oscuro)
+├── studio/                 # Figma Lab Studio: versión inmersiva tipo editor (ver sección propia)
 ├── podcast.html            # Reproductor del podcast de preparación
 ├── css/
 │   ├── styles.css          # Tokens de diseño, componentes, capítulos y responsive

@@ -1,0 +1,338 @@
+<!-- Frames del proyecto. Cada <section class="frame"> es un frame de 1920×1080 en el lienzo.
+     <!--SLIDE:id--> se sustituye por el contenido de la diapositiva con ese id en ../clasica.html -->
+
+<section class="frame" id="f-portada" data-id="portada" data-chapter="0" data-title="Portada" data-theme="ink">
+  <div class="frame__content cover-s">
+    <div class="cover-s__meta" data-layer-name="Metadatos"><span>Digitalización · 1.º DAM</span><span>FIGMA LAB.fig</span><span>Archivo de clase · 2026</span></div>
+    <div class="cover-s__main" data-layer-name="Contenido principal">
+      <div class="cover-s__text" data-layer-name="Título">
+        <p class="cover-s__kicker"><span class="pulse-dot"></span>Proyecto abierto</p>
+        <h1 class="cover-s__title">Figma<br>Lab</h1>
+        <p class="cover-s__sub">Del diseño a la <em>realidad.</em></p>
+        <p class="cover-s__desc">Una clase sobre diseño de interfaces, prototipado y trabajo colaborativo, construida como si fuera un archivo de Figma.</p>
+        <div class="cover-s__actions">
+          <button type="button" class="btn btn--primary" data-goto="1">Comenzar <svg class="ic"><use href="#i-right"/></svg></button>
+          <button type="button" class="btn btn--ghost" data-overview><svg class="ic"><use href="#i-grid"/></svg>Ver todo el proyecto</button>
+        </div>
+        <p class="cover__presenter">Presenta:
+          <span id="presenterName" class="editable" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nombre de quien presenta (editable)">Tu nombre</span>
+          <svg class="ic ic--sm"><use href="#i-pen"/></svg>
+        </p>
+      </div>
+      <figure class="logo3d" id="logo3d" data-interactive data-layer-name="Logotipo 3D">
+        <div class="logo3d__stage" id="logo3dStage">
+          <!-- Alternativa sin WebGL: logotipo SVG con profundidad CSS -->
+          <div class="logo3d__fallback" id="logo3dFallback">
+            <svg viewBox="0 0 38 57" aria-hidden="true"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z"/></svg>
+          </div>
+        </div>
+        <figcaption class="logo3d__ui">
+          <span class="logo3d__hint"><svg class="ic"><use href="#i-refresh"/></svg>Arrastra para girar</span>
+          <label class="logo3d__range">Separar piezas<input type="range" id="logoExplode" min="0" max="100" value="0"></label>
+          <button type="button" class="btn btn--ghost btn--sm" id="logoReset">Restablecer</button>
+        </figcaption>
+        <p class="logo3d__note">Cinco formas simples forman el logotipo: igual que una interfaz se construye con piezas pequeñas.</p>
+      </figure>
+    </div>
+    <dl class="cover-s__stats" data-layer-name="Datos">
+      <div><dt>8</dt><dd>capítulos</dd></div><div><dt>22</dt><dd>frames</dd></div><div><dt>~40</dt><dd>minutos</dd></div><div><dt>15</dt><dd>actividades</dd></div>
+    </dl>
+    <p class="cover-s__legal" data-layer-name="Aviso legal">Proyecto educativo. Figma es una marca de Figma, Inc.; esta web no está afiliada ni es el editor real.</p>
+  </div>
+</section>
+
+<section class="frame" id="f-que-es-figma" data-id="que-es-figma" data-chapter="1" data-title="¿Qué es Figma?" data-theme="frame"><div class="frame__content"><!--SLIDE:que-es-figma--></div></section>
+<section class="frame" id="f-quien-lo-usa" data-id="quien-lo-usa" data-chapter="1" data-title="Quién lo usa y qué resuelve" data-theme="frame"><div class="frame__content"><!--SLIDE:quien-lo-usa--></div></section>
+<section class="frame" id="f-ejemplos" data-id="ejemplos" data-chapter="1" data-title="Qué se diseña en Figma" data-theme="frame"><div class="frame__content"><!--SLIDE:ejemplos--></div></section>
+
+<section class="frame" id="f-evolucion" data-id="evolucion" data-chapter="2" data-title="Del papel a la app" data-theme="frame">
+  <div class="frame__content">
+    <div class="slide__inner">
+      <header class="slide__head" data-layer-name="Encabezado">
+        <p class="kicker"><span class="kicker__num">02</span>Figma y la digitalización</p>
+        <h2 class="title">Del papel a la app: <span class="hl">arrastra</span> el tiempo</h2>
+      </header>
+      <div class="evo" id="evo" data-layer-name="Evolución interactiva">
+        <div class="evo__stage" aria-hidden="true">
+          <div class="evo__device" id="evoDevice">
+            <!-- Fase 0 · Papel -->
+            <div class="evo-l evo-paper" data-evo-layer="0">
+              <svg viewBox="0 0 300 600" class="evo-sketch">
+                <defs><filter id="pencil"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
+                <g filter="url(#pencil)" fill="none" stroke="#2B2B2B" stroke-width="2.2" stroke-linecap="round">
+                  <rect x="20" y="20" width="260" height="560" rx="26"/>
+                  <rect x="52" y="78" width="40" height="40" rx="6"/>
+                  <path d="M52 150 h150 M52 176 h110"/>
+                  <rect x="48" y="232" width="204" height="44" rx="8"/>
+                  <rect x="48" y="292" width="204" height="44" rx="8"/>
+                  <rect x="48" y="372" width="204" height="48" rx="10"/>
+                  <path d="M120 398 h60"/>
+                  <path d="M96 470 h108" stroke-dasharray="4 7"/>
+                </g>
+                <g font-family="'Segoe Print','Bradley Hand','Comic Sans MS',cursive" font-size="13" fill="#C8553D">
+                  <text x="112" y="104">logo</text><text x="186" y="258">¿correo?</text><text x="150" y="448">botón grande</text>
+                </g>
+              </svg>
+            </div>
+            <!-- Fase 1 · Diseño digital (alta fidelidad) -->
+            <div class="evo-l evo-hifi" data-evo-layer="1">
+              <div class="eh">
+                <span class="eh__logo"><i></i><i></i><i></i><i></i></span>
+                <p class="eh__t">DAM Planner</p><p class="eh__s">Organiza tus tareas del ciclo</p>
+                <span class="eh__in">alumno@instituto.es</span><span class="eh__in">••••••••</span>
+                <span class="eh__btn">Entrar</span>
+                <span class="eh__link">¿Has olvidado la contraseña?</span>
+              </div>
+            </div>
+            <!-- Fase 2 · Prototipado -->
+            <div class="evo-l evo-proto" data-evo-layer="2">
+              <span class="evo-hot"></span><span class="evo-ripple"></span>
+            </div>
+            <!-- Fase 3 · Nube -->
+            <div class="evo-l evo-cloud" data-evo-layer="3">
+              <span class="cursor cursor--purple evo-c1"><svg><use href="#i-cursor-fill"/></svg><span>Ana</span></span>
+              <span class="cursor cursor--blue evo-c2"><svg><use href="#i-cursor-fill"/></svg><span>Leo</span></span>
+              <span class="evo-pin">1</span><span class="evo-bubble">¿Botón a todo el ancho?</span>
+            </div>
+          </div>
+          <!-- Elementos que aparecen fuera del teléfono -->
+          <div class="evo-side evo-next" data-evo-side="2"><span class="evo-noodle"></span><div class="evo-mini"><b>02 · Panel</b><i></i><i></i><i></i></div></div>
+          <div class="evo-side evo-avatars" data-evo-side="3"><i style="--c:#A259FF">A</i><i style="--c:#0FA3E0">L</i><i style="--c:#0ACF83">Tú</i><span>3 personas editando</span></div>
+          <pre class="evo-side evo-code" data-evo-side="4"><code><span class="tk-c">&lt;!-- login.html --&gt;</span>
+<span class="tk-k">&lt;button</span> <span class="tk-p">class</span>=<span class="tk-v">"btn"</span><span class="tk-k">&gt;</span>Entrar<span class="tk-k">&lt;/button&gt;</span>
+
+<span class="tk-k">.btn</span> {
+  <span class="tk-p">height</span>: <span class="tk-n">48px</span>;
+  <span class="tk-p">background</span>: <span class="tk-v">#F24E1E</span>;
+  <span class="tk-p">border-radius</span>: <span class="tk-n">12px</span>;
+}</code></pre>
+        </div>
+        <div class="evo__side">
+          <div class="evo__detail" id="evoDetail" aria-live="polite"></div>
+          <div class="evo__control">
+            <input type="range" id="evoRange" min="0" max="4" step="0.01" value="0" aria-label="Fase de la evolución del diseño">
+            <ol class="evo__ticks" id="evoTicks"></ol>
+          </div>
+          <button type="button" class="btn btn--ghost btn--sm" id="evoPlay" aria-pressed="false"><svg class="ic"><use href="#i-play"/></svg><span>Reproducir la evolución</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f-ventajas-limitaciones" data-id="ventajas-limitaciones" data-chapter="2" data-title="Ventajas y limitaciones" data-theme="frame"><div class="frame__content"><!--SLIDE:ventajas-limitaciones--></div></section>
+<section class="frame" id="f-ui-ux" data-id="ui-ux" data-chapter="3" data-title="UI frente a UX" data-theme="frame"><div class="frame__content"><!--SLIDE:ui-ux--></div></section>
+
+<section class="frame" id="f-laboratorio-ux" data-id="laboratorio-ux" data-chapter="3" data-title="Laboratorio de UI y UX" data-theme="frame">
+  <div class="frame__content">
+    <div class="slide__inner">
+      <header class="slide__head" data-layer-name="Encabezado">
+        <p class="kicker"><span class="kicker__num">03</span>UI y UX · Laboratorio</p>
+        <h2 class="title">Toca la UI, mide la <span class="hl">experiencia</span></h2>
+        <p class="lead">Ajusta la interfaz A y comprueba en directo si cumple cuatro pautas de usabilidad y accesibilidad.</p>
+      </header>
+      <div class="uxlab" id="uxlab" data-layer-name="Laboratorio">
+        <div class="panel uxlab__controls">
+          <p class="panel__title"><svg class="ic"><use href="#i-sparkle"/></svg>Propiedades de «Tu versión»</p>
+          <label class="field"><span>Altura del botón <output id="uxBtnOut">32 px</output></span><input type="range" id="uxBtn" min="24" max="64" value="32"></label>
+          <label class="field"><span>Contraste del texto <output id="uxContrastOut">—</output></span><input type="range" id="uxContrast" min="0" max="100" value="18"></label>
+          <label class="field"><span>Jerarquía · tamaño del título <output id="uxHierOut">15 px</output></span><input type="range" id="uxHier" min="12" max="36" value="15"></label>
+          <label class="field"><span>Espaciado entre campos <output id="uxSpaceOut">6 px</output></span><input type="range" id="uxSpace" min="2" max="32" value="6"></label>
+          <div class="btn-row">
+            <button type="button" class="btn btn--ghost btn--sm" id="uxFromA">Volver a A</button>
+            <button type="button" class="btn btn--primary btn--sm" id="uxFix">Aplicar buenas prácticas</button>
+          </div>
+        </div>
+        <div class="uxlab__phones">
+          <figure class="uxlab__fig">
+            <figcaption>Versión A · original</figcaption>
+            <div class="phone"><div class="phone__screen uxs uxs--a">
+              <p class="uxs__t">reservar sala</p>
+              <span class="uxs__l">fecha</span><span class="uxs__f">dd/mm/aaaa</span>
+              <span class="uxs__l">hora</span><span class="uxs__f">--:--</span>
+              <span class="uxs__l">personas</span><span class="uxs__f">nº</span>
+              <span class="uxs__b">→ ok</span>
+            </div></div>
+          </figure>
+          <figure class="uxlab__fig">
+            <figcaption>Tu versión <span class="live-dot"></span></figcaption>
+            <div class="phone"><div class="phone__screen uxs uxs--you" id="uxPhone">
+              <p class="uxs__t">Reservar sala de estudio</p>
+              <span class="uxs__l">Fecha</span><span class="uxs__f">Hoy, jueves</span>
+              <span class="uxs__l">Hora de inicio</span><span class="uxs__f">17:00</span>
+              <span class="uxs__l">Personas</span><span class="uxs__f">2 personas</span>
+              <span class="uxs__b">Reservar sala</span>
+            </div></div>
+          </figure>
+        </div>
+        <div class="uxlab__checks">
+          <div class="ring" id="uxRing" style="--p:0" role="img" aria-label="0 de 4 pautas cumplidas"><span id="uxScore">0/4</span></div>
+          <ul class="uxchecks" id="uxChecks"></ul>
+          <p class="small muted">Referencias: WCAG 2.2 (contraste mínimo 4,5:1 para texto normal) y recomendación habitual de objetivos táctiles de unos 44 px.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f-actividad-ux" data-id="actividad-ux" data-chapter="3" data-title="Actividad: compara dos interfaces" data-theme="frame"><div class="frame__content"><!--SLIDE:actividad-ux--></div></section>
+<section class="frame" id="f-interfaz-figma" data-id="interfaz-figma" data-chapter="4" data-title="Editor educativo" data-theme="ink"><div class="frame__content"><!--SLIDE:interfaz-figma--></div></section>
+
+<section class="frame" id="f-capas-3d" data-id="capas-3d" data-chapter="4" data-title="Capas en profundidad" data-theme="ink">
+  <div class="frame__content">
+    <div class="slide__inner">
+      <header class="slide__head" data-layer-name="Encabezado">
+        <p class="kicker"><span class="kicker__num">04</span>Conociendo Figma · Capas</p>
+        <h2 class="title">Las capas, en <span class="hl">profundidad</span></h2>
+        <p class="lead">Lo que ves plano es una pila de capas. El orden del panel de capas decide qué queda encima.</p>
+      </header>
+      <div class="l3d" data-layer-name="Vista explosionada">
+        <div class="l3d__stage" id="l3dStage" data-interactive>
+          <div class="l3d__scene" id="l3dScene">
+            <div class="l3d__plane" data-l="0"><div class="l3d__el l3d-bg"></div><span class="l3d__label">Fondo · Frame</span></div>
+            <div class="l3d__plane" data-l="1"><div class="l3d__el l3d-header"></div><span class="l3d__label">Cabecera · Rectángulo</span></div>
+            <div class="l3d__plane" data-l="2"><div class="l3d__el l3d-img"></div><span class="l3d__label">Ilustración · Imagen</span></div>
+            <div class="l3d__plane" data-l="3"><div class="l3d__el l3d-avatar"></div><span class="l3d__label">Avatar · Elipse</span></div>
+            <div class="l3d__plane" data-l="4"><div class="l3d__el l3d-title">DAM Planner</div><span class="l3d__label">Título · Texto</span></div>
+            <div class="l3d__plane" data-l="5"><div class="l3d__el l3d-btn"></div><span class="l3d__label">Botón · Rectángulo</span></div>
+            <div class="l3d__plane" data-l="6"><div class="l3d__el l3d-btntxt">Entrar</div><span class="l3d__label">Texto botón · Texto</span></div>
+          </div>
+          <span class="l3d__hint"><svg class="ic"><use href="#i-refresh"/></svg>Arrastra para girar</span>
+        </div>
+        <div class="panel l3d__side">
+          <p class="panel__title"><svg class="ic"><use href="#i-layers"/></svg>Capas</p>
+          <ul class="l3d__list" id="l3dList"></ul>
+          <label class="field"><span>Separación entre capas <output id="l3dSepOut">70</output></span><input type="range" id="l3dSep" min="0" max="120" value="70"></label>
+          <div class="btn-row">
+            <button type="button" class="btn btn--ghost btn--sm" data-l3d-view="iso">Isométrica</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-l3d-view="front">Frontal</button>
+            <button type="button" class="btn btn--ghost btn--sm" data-l3d-view="side">Lateral</button>
+          </div>
+          <p class="small muted">Pulsa una capa para destacarla. En Figma, arrastrar una capa hacia arriba en el panel la coloca por encima en el lienzo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f-componentes" data-id="componentes" data-chapter="5" data-title="Componentes, instancias, variantes y Auto Layout" data-theme="frame"><div class="frame__content"><!--SLIDE:componentes--></div></section>
+<section class="frame" id="f-demo-componentes" data-id="demo-componentes" data-chapter="5" data-title="Demo: componente e instancias" data-theme="frame"><div class="frame__content"><!--SLIDE:demo-componentes--></div></section>
+<section class="frame" id="f-demo-auto-layout" data-id="demo-auto-layout" data-chapter="5" data-title="Demo: Auto Layout" data-theme="frame"><div class="frame__content"><!--SLIDE:demo-auto-layout--></div></section>
+<section class="frame" id="f-fidelidad" data-id="fidelidad" data-chapter="6" data-title="Wireframe, alta fidelidad y prototipo" data-theme="frame"><div class="frame__content"><!--SLIDE:fidelidad--></div></section>
+
+<section class="frame" id="f-prototipo" data-id="prototipo" data-chapter="6" data-title="Modo Prototype" data-theme="ink">
+  <div class="frame__content">
+    <div class="slide__inner">
+      <header class="slide__head" data-layer-name="Encabezado">
+        <p class="kicker"><span class="kicker__num">06</span>Prototipado · Modo Prototype</p>
+        <h2 class="title">Conexiones, nodos y un <span class="hl">teléfono</span> de verdad</h2>
+      </header>
+      <div class="pf" data-layer-name="Prototype">
+        <div class="pf__board" id="pfBoard">
+          <svg class="pf__noodles" id="pfNoodles" aria-hidden="true"></svg>
+          <button type="button" class="pf-screen flow-node is-active" data-goto-screen="login" data-pf="login">
+            <span class="pf-screen__name"><svg class="ic"><use href="#i-play"/></svg>01 · Login</span>
+            <span class="pf-mini pf-mini--login"><i class="t"></i><i class="in"></i><i class="in"></i><i class="b pf-hot" data-hot="login>panel"></i></span>
+          </button>
+          <button type="button" class="pf-screen flow-node" data-goto-screen="panel" data-pf="panel">
+            <span class="pf-screen__name">02 · Panel</span>
+            <span class="pf-mini pf-mini--panel"><i class="t"></i><i class="cards"></i><i class="task pf-hot" data-hot="panel>detail"></i><i class="task"></i><i class="task"></i></span>
+          </button>
+          <button type="button" class="pf-screen flow-node" data-goto-screen="detail" data-pf="detail">
+            <span class="pf-screen__name">03 · Detalle</span>
+            <span class="pf-mini pf-mini--detail"><i class="back pf-hot" data-hot="detail>back"></i><i class="t"></i><i class="meta"></i><i class="desc"></i><i class="b"></i></span>
+          </button>
+        </div>
+        <div class="pf__phone" id="phone3d" data-interactive>
+          <div class="p3d" id="p3d">
+            <div class="p3d__edge" aria-hidden="true"></div>
+            <div class="p3d__back" aria-hidden="true"><svg viewBox="0 0 38 57"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z"/></svg><span>DAM Planner · prototipo</span></div>
+            <div class="p3d__front phone">
+<!--PROTO_SCREENS-->
+            </div>
+          </div>
+          <span class="l3d__hint"><svg class="ic"><use href="#i-refresh"/></svg>Arrastra el borde para girar</span>
+        </div>
+        <div class="pf__side">
+          <div class="interaction-card">
+            <p class="card__tag">Interacción seleccionada</p>
+            <dl class="interaction" id="protoInteraction"></dl>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" id="pfPlay"><svg class="ic"><use href="#i-play"/></svg>Ejecutar prototipo</button>
+            <button type="button" class="btn btn--ghost btn--sm" id="protoHotspots" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg><span>Ver zonas interactivas</span></button>
+            <button type="button" class="btn btn--ghost btn--sm" id="protoRestart"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar</button>
+          </div>
+          <p class="small muted">Cada línea azul es una conexión: sale de una zona interactiva (nodo) y llega al frame de destino. Pulsa las miniaturas o usa el teléfono.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f-colaboracion" data-id="colaboracion" data-chapter="6" data-title="Sesión colaborativa (simulación)" data-theme="frame">
+  <div class="frame__content">
+    <div class="slide__inner">
+      <header class="slide__head slide__head--row" data-layer-name="Encabezado">
+        <div>
+          <p class="kicker"><span class="kicker__num">06</span>Colaboración</p>
+          <h2 class="title">Una sesión <span class="hl">multijugador</span></h2>
+        </div>
+        <p class="sim-badge"><svg class="ic"><use href="#i-info"/></svg>SIMULACIÓN · los cursores están programados, no es colaboración real</p>
+      </header>
+      <div class="c2" data-layer-name="Sesión simulada">
+        <div class="c2__canvas" id="c2Canvas">
+          <span class="c2__framename">Frame · Tarjeta de tarea</span>
+          <div class="c2__card" id="c2Card">
+            <div class="c2__img" id="c2Img"></div>
+            <p class="c2__title" id="c2Title">Práctica de bucles</p>
+            <p class="c2__meta">Programación · entrega el viernes</p>
+            <span class="c2__btn" id="c2Btn">Marcar como hecha</span>
+          </div>
+          <div class="c2__sel" id="c2Sel"><span id="c2SelName">Ana</span></div>
+          <span class="c2__pin" id="c2Pin">3</span>
+          <span class="cursor cursor--purple c2-cur" id="c2A"><svg><use href="#i-cursor-fill"/></svg><span>Ana · Diseño</span></span>
+          <span class="cursor cursor--blue c2-cur" id="c2B"><svg><use href="#i-cursor-fill"/></svg><span>Leo · Desarrollo</span></span>
+          <span class="cursor cursor--orange c2-cur" id="c2C"><svg><use href="#i-cursor-fill"/></svg><span>Profe</span></span>
+          <div class="c2__controls">
+            <button type="button" class="btn btn--primary btn--sm" id="c2Play"><svg class="ic"><use href="#i-play"/></svg><span>Reproducir sesión</span></button>
+            <button type="button" class="btn btn--ghost btn--sm" id="c2Reset"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar</button>
+          </div>
+        </div>
+        <div class="c2__side">
+          <article class="card collab-comments">
+            <h3><svg class="ic"><use href="#i-comment"/></svg>Comentarios</h3>
+            <span class="cc-pin" id="commentPin" hidden>2</span>
+            <ul class="comment-list" id="commentList">
+              <li><span class="avatar" style="--c:var(--purple)">A</span><div><b>Ana · Diseño</b><p>¿Ponemos el botón a todo el ancho?</p></div></li>
+              <li><span class="avatar" style="--c:var(--blue)">L</span><div><b>Leo · Desarrollo</b><p>Sí, de 48 px de alto para que sea fácil de pulsar.</p></div></li>
+            </ul>
+            <form class="comment-form" id="commentForm" autocomplete="off">
+              <label class="sr-only" for="commentInput">Escribe una respuesta</label>
+              <input id="commentInput" type="text" placeholder="Responder…" maxlength="120">
+              <button type="submit" class="btn btn--primary btn--sm">Enviar</button>
+            </form>
+            <button type="button" class="btn btn--ghost btn--sm" id="commentResolve"><svg class="ic"><use href="#i-check"/></svg><span>Resolver hilo</span></button>
+          </article>
+          <article class="card collab-versions">
+            <h3><svg class="ic"><use href="#i-history"/></svg>Historial de versiones</h3>
+            <div class="versions">
+              <ul class="version-list" role="listbox" aria-label="Versiones guardadas" id="versionList">
+                <li><button type="button" class="version" data-v="1" role="option" aria-selected="false"><b>v1 · Wireframe</b><small>Lunes 10:12</small></button></li>
+                <li><button type="button" class="version" data-v="2" role="option" aria-selected="false"><b>v2 · Colores</b><small>Martes 17:40</small></button></li>
+                <li><button type="button" class="version is-active" data-v="3" role="option" aria-selected="true"><b>v3 · Actual</b><small>Hoy 09:05</small></button></li>
+              </ul>
+              <div class="version-preview v3" id="versionPreview" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="frame" id="f-figma-y-dam" data-id="figma-y-dam" data-chapter="6" data-title="Figma y el desarrollo en DAM" data-theme="frame"><div class="frame__content"><!--SLIDE:figma-y-dam--></div></section>
+<section class="frame" id="f-taller" data-id="taller" data-chapter="7" data-title="Taller práctico: DAM Planner" data-theme="frame"><div class="frame__content"><!--SLIDE:taller--></div></section>
+<section class="frame" id="f-cuestionario" data-id="cuestionario" data-chapter="8" data-title="Cuestionario" data-theme="frame"><div class="frame__content"><!--SLIDE:cuestionario--></div></section>
+<section class="frame" id="f-conclusiones" data-id="conclusiones" data-chapter="8" data-title="Conclusiones" data-theme="ink"><div class="frame__content"><!--SLIDE:conclusiones--></div></section>
+<section class="frame" id="f-fuentes" data-id="fuentes" data-chapter="8" data-title="Fuentes y cierre" data-theme="frame"><div class="frame__content"><!--SLIDE:fuentes--></div></section>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FIGMA LAB — Del diseño a la realidad.fig</title>
+  <meta name="description" content="Figma Lab Studio: una clase sobre Figma que parece construida dentro de un editor de diseño. Digitalización · 1.º DAM.">
+  <meta name="theme-color" content="#2C2C2C">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/base.css?v=1">
+  <link rel="stylesheet" href="css/studio.css?v=1">
+</head>
+<!-- ARCHIVO GENERADO por tools/build.py a partir de src/index.src.html. Edita la plantilla, no este archivo. -->
+<body class="is-booting">
+  <a class="skip-link" href="#canvas">Saltar al lienzo</a>
+<!--SPRITE-->
+
+  <!-- =====================================================================
+       INTRO CINEMATOGRÁFICA (se puede saltar con Esc o con el botón)
+       ===================================================================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro__grid"></div>
+    <svg class="intro__svg" id="introSvg" viewBox="-200 -150 400 300" preserveAspectRatio="xMidYMid meet">
+      <g id="introGuides" class="intro__guides">
+        <line x1="-400" y1="0" x2="400" y2="0"/><line x1="0" y1="-300" x2="0" y2="300"/>
+      </g>
+      <g id="introDraw" class="intro__draw"></g>
+      <g id="introLogo" class="intro__logo"></g>
+      <g id="introSel" class="intro__sel">
+        <rect x="-20" y="-29" width="40" height="58"/>
+        <rect class="h" x="-21.5" y="-30.5" width="3" height="3"/><rect class="h" x="18.5" y="-30.5" width="3" height="3"/>
+        <rect class="h" x="-21.5" y="27.5" width="3" height="3"/><rect class="h" x="18.5" y="27.5" width="3" height="3"/>
+        <g class="intro__size"><rect x="-13" y="32" width="26" height="8" rx="1.5"/><text x="0" y="37.6">38 × 57</text></g>
+        <g class="intro__measure"><line x1="20" y1="-29" x2="60" y2="-29"/><line x1="20" y1="29" x2="60" y2="29"/><line x1="56" y1="-29" x2="56" y2="29"/><rect x="50" y="-4" width="12" height="8" rx="1.5"/><text x="56" y="1.6">57</text></g>
+      </g>
+    </svg>
+    <div class="intro__three" id="introThree"></div>
+    <div class="intro__cursor" id="introCursor"><svg viewBox="0 0 24 24"><path d="M4 2.5l15 7.4-6.6 1.9L9.6 18z"/></svg><span>Diseño</span></div>
+    <p class="intro__caption" id="introCaption"></p>
+    <button type="button" class="intro__skip" id="introSkip">Saltar intro <kbd>Esc</kbd></button>
+  </div>
+
+  <!-- =====================================================================
+       BARRA SUPERIOR
+       ===================================================================== -->
+  <header class="ui-top" id="uiTop">
+    <div class="ui-top__left">
+      <button type="button" class="ui-menu-btn" id="menuBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Menú principal">
+        <svg viewBox="0 0 38 57" class="ui-logo" aria-hidden="true"><path fill="#F24E1E" d="M19 0H9.5a9.5 9.5 0 0 0 0 19H19z"/><path fill="#FF7262" d="M19 0h9.5a9.5 9.5 0 0 1 0 19H19z"/><path fill="#A259FF" d="M19 19H9.5a9.5 9.5 0 0 0 0 19H19z"/><circle fill="#1ABCFE" cx="28.5" cy="28.5" r="9.5"/><path fill="#0ACF83" d="M19 38H9.5a9.5 9.5 0 1 0 9.5 9.5z"/></svg>
+        <svg class="ic ic--xs" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+      <div class="ui-file">
+        <span class="ui-file__path">Clase DAM /</span>
+        <span class="ui-file__name" id="fileName">FIGMA LAB — Del diseño a la realidad.fig</span>
+      </div>
+    </div>
+    <div class="ui-mode" role="radiogroup" aria-label="Modo de la experiencia">
+      <button type="button" class="ui-mode__opt is-active" data-mode="editor" role="radio" aria-checked="true">Editor</button>
+      <button type="button" class="ui-mode__opt" data-mode="present" role="radio" aria-checked="false">Presentación</button>
+    </div>
+    <div class="ui-top__right">
+      <div class="ui-avatars" id="avatars" role="group" aria-label="Colaboradores simulados">
+        <button type="button" class="ui-av" data-follow="ana" style="--c:#A259FF" title="Ana · Diseño (simulado). Pulsa para ir a su cursor">A</button>
+        <button type="button" class="ui-av" data-follow="leo" style="--c:#0FA3E0" title="Leo · Desarrollo (simulado). Pulsa para ir a su cursor">L</button>
+        <span class="ui-av ui-av--me" style="--c:#0ACF83" title="Tú">Tú</span>
+      </div>
+      <button type="button" class="ui-btn ui-btn--ghost" id="notesBtn" title="Notas del expositor en otra ventana (N)"><svg class="ic"><use href="#i-notes"/></svg><span>Notas</span></button>
+      <button type="button" class="ui-btn ui-btn--blue" id="shareBtn" title="Copiar el enlace a este frame">Compartir</button>
+      <button type="button" class="ui-btn ui-btn--play" id="presentBtn" title="Presentar (M)" aria-label="Presentar"><svg class="ic"><use href="#i-play"/></svg></button>
+    </div>
+  </header>
+
+  <!-- Menú principal -->
+  <div class="ui-menu" id="menu" role="menu" hidden>
+    <button type="button" role="menuitem" data-action="intro"><svg class="ic"><use href="#i-play"/></svg>Ver la introducción</button>
+    <button type="button" role="menuitem" data-action="overview"><svg class="ic"><use href="#i-grid"/></svg>Vista general <kbd>⇧1</kbd></button>
+    <button type="button" role="menuitem" data-action="perf" id="perfToggle"><svg class="ic"><use href="#i-zap"/></svg><span>Modo rendimiento: desactivado</span></button>
+    <button type="button" role="menuitem" data-action="wheel" id="wheelToggle"><svg class="ic"><use href="#i-search"/></svg><span>Rueda del ratón: automático</span></button>
+    <button type="button" role="menuitem" data-action="shortcuts"><svg class="ic"><use href="#i-keyboard"/></svg>Atajos de teclado</button>
+    <hr>
+    <a role="menuitem" href="../"><svg class="ic"><use href="#i-monitor"/></svg>Versión póster</a>
+    <a role="menuitem" href="../clasica.html"><svg class="ic"><use href="#i-monitor"/></svg>Versión clásica</a>
+    <a role="menuitem" href="../podcast.html"><svg class="ic"><use href="#i-play"/></svg>Podcast de preparación</a>
+    <hr>
+    <button type="button" role="menuitem" data-action="reset" class="is-danger"><svg class="ic"><use href="#i-reset"/></svg>Reiniciar progreso</button>
+  </div>
+
+  <!-- =====================================================================
+       PANEL IZQUIERDO: páginas, capas y recursos
+       ===================================================================== -->
+  <aside class="ui-left" id="uiLeft" aria-label="Páginas y capas">
+    <div class="ui-tabs" role="tablist">
+      <button type="button" class="ui-tab is-active" data-ltab="file" role="tab" aria-selected="true">Archivo</button>
+      <button type="button" class="ui-tab" data-ltab="assets" role="tab" aria-selected="false">Recursos</button>
+    </div>
+    <div class="ui-left__pane" data-lpane="file">
+      <div class="ui-sec">
+        <p class="ui-sec__title">Páginas <span id="pagesMeta"></span></p>
+        <ul class="ui-pages" id="pages"></ul>
+      </div>
+      <div class="ui-sec ui-sec--grow">
+        <p class="ui-sec__title">Capas</p>
+        <ul class="ui-layers" id="layers"></ul>
+      </div>
+    </div>
+    <div class="ui-left__pane" data-lpane="assets" hidden>
+      <div class="ui-sec">
+        <p class="ui-sec__title">Componentes locales</p>
+        <ul class="ui-assets" id="assets"></ul>
+        <p class="ui-hint">Pulsa un componente para ir al frame donde se explica.</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       LIENZO INFINITO
+       ===================================================================== -->
+  <main class="canvas" id="canvas" tabindex="-1" aria-label="Lienzo del proyecto">
+    <div class="world" id="world">
+<!--FRAMES-->
+    </div>
+    <div class="ov-layer" id="overlay" aria-hidden="true">
+      <div id="frameLabels"></div>
+      <div class="sel" id="sel" hidden>
+        <i class="sel__h tl"></i><i class="sel__h tr"></i><i class="sel__h bl"></i><i class="sel__h br"></i>
+        <span class="sel__size" id="selSize"></span>
+      </div>
+      <div class="hover" id="hover" hidden></div>
+      <div class="guides" id="guides"></div>
+      <div id="cursors"></div>
+      <div id="pins"></div>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       PANEL DERECHO: diseño / prototipo / inspección
+       ===================================================================== -->
+  <aside class="ui-right" id="uiRight" aria-label="Propiedades">
+    <div class="ui-tabs" role="tablist">
+      <button type="button" class="ui-tab is-active" data-rtab="design" role="tab" aria-selected="true">Diseño</button>
+      <button type="button" class="ui-tab" data-rtab="proto" role="tab" aria-selected="false">Prototipo</button>
+      <button type="button" class="ui-tab" data-rtab="dev" role="tab" aria-selected="false">Inspección</button>
+    </div>
+    <div class="ui-right__body" id="props" aria-live="polite"></div>
+  </aside>
+
+  <!-- Barra de herramientas flotante -->
+  <div class="ui-tools" id="uiTools" role="toolbar" aria-label="Herramientas">
+    <button type="button" class="ui-tool is-active" data-tool="move" title="Mover (V)" aria-pressed="true"><svg class="ic"><use href="#i-move"/></svg></button>
+    <button type="button" class="ui-tool" data-tool="hand" title="Mano (H) · también Espacio + arrastrar" aria-pressed="false"><svg class="ic"><use href="#i-hand"/></svg></button>
+    <span class="ui-tools__sep"></span>
+    <button type="button" class="ui-tool" data-tool="frame" title="Frame (F): ir al frame seleccionado" aria-pressed="false"><svg class="ic"><use href="#i-frame"/></svg></button>
+    <button type="button" class="ui-tool" data-tool="rect" title="Rectángulo (R): abre el editor educativo" aria-pressed="false"><svg class="ic"><use href="#i-rect"/></svg></button>
+    <button type="button" class="ui-tool" data-tool="ellipse" title="Elipse (O): abre el editor educativo" aria-pressed="false"><svg class="ic"><use href="#i-ellipse"/></svg></button>
+    <button type="button" class="ui-tool" data-tool="text" title="Texto (T): abre el editor educativo" aria-pressed="false"><svg class="ic"><use href="#i-text"/></svg></button>
+    <span class="ui-tools__sep"></span>
+    <button type="button" class="ui-tool" data-tool="comment" title="Comentario (C): haz clic en el lienzo para dejar uno" aria-pressed="false"><svg class="ic"><use href="#i-comment"/></svg></button>
+  </div>
+
+  <!-- Zoom y minimapa -->
+  <div class="ui-zoom" id="uiZoom">
+    <canvas class="ui-minimap" id="minimap" width="220" height="150" aria-label="Minimapa: pulsa para mover la cámara"></canvas>
+    <div class="ui-zoom__row">
+      <button type="button" class="ui-zbtn" id="zoomOut" title="Alejar (Ctrl -)" aria-label="Alejar"><svg class="ic"><use href="#i-minus"/></svg></button>
+      <button type="button" class="ui-zbtn ui-zbtn--pct" id="zoomPct" title="Zoom al 100 % (Ctrl 0)">100%</button>
+      <button type="button" class="ui-zbtn" id="zoomIn" title="Acercar (Ctrl +)" aria-label="Acercar"><svg class="ic"><use href="#i-plus"/></svg></button>
+      <button type="button" class="ui-zbtn" id="zoomFit" title="Ajustar al frame (⇧2)" aria-label="Ajustar al frame"><svg class="ic"><use href="#i-target"/></svg></button>
+      <button type="button" class="ui-zbtn" id="zoomAll" title="Vista general (⇧1)" aria-label="Vista general"><svg class="ic"><use href="#i-grid"/></svg></button>
+      <button type="button" class="ui-zbtn" id="mmToggle" title="Mostrar u ocultar el minimapa" aria-label="Minimapa" aria-pressed="false"><svg class="ic"><use href="#i-layers"/></svg></button>
+    </div>
+  </div>
+
+  <!-- HUD del modo presentación -->
+  <div class="hud" id="hud" aria-live="polite">
+    <button type="button" class="hud__btn" id="hudPrev" aria-label="Frame anterior"><svg class="ic"><use href="#i-left"/></svg></button>
+    <div class="hud__info"><span id="hudCount">01 / 23</span><b id="hudTitle">Portada</b><span class="hud__time"><svg class="ic"><use href="#i-clock"/></svg><span id="hudTime">1 min</span></span></div>
+    <button type="button" class="hud__btn" id="hudNext" aria-label="Frame siguiente"><svg class="ic"><use href="#i-right"/></svg></button>
+    <span class="hud__sep"></span>
+    <button type="button" class="hud__btn" id="hudOverview" aria-label="Vista general" title="Vista general (O)"><svg class="ic"><use href="#i-grid"/></svg></button>
+    <button type="button" class="hud__btn" id="hudFs" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg class="ic"><use href="#i-expand"/></svg></button>
+    <button type="button" class="hud__btn" id="hudExit" aria-label="Salir de la presentación" title="Volver al editor (Esc)"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="hud__progress"><i id="hudBar"></i></div>
+  </div>
+
+  <!-- Ayuda inicial y diálogo de atajos -->
+  <div class="hint-start" id="hintStart" hidden>
+    <b>Proyecto abierto.</b> Arrastra para moverte · Ctrl + rueda o pellizca para hacer zoom · <kbd>→</kbd> para empezar
+  </div>
+  <div class="dialog" id="shortcuts" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" hidden>
+    <div class="dialog__panel">
+      <div class="dialog__head"><h2 id="shortcutsTitle">Atajos de teclado</h2><button type="button" class="ui-zbtn" data-close aria-label="Cerrar"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <dl class="keys">
+        <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>Frame anterior / siguiente</dd></div>
+        <div><dt><kbd>M</kbd></dt><dd>Cambiar entre Editor y Presentación</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Salir de la presentación / cerrar</dd></div>
+        <div><dt><kbd>⇧</kbd> <kbd>1</kbd> · <kbd>O</kbd></dt><dd>Vista general del proyecto</dd></div>
+        <div><dt><kbd>⇧</kbd> <kbd>2</kbd></dt><dd>Ajustar al frame</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>+</kbd> / <kbd>-</kbd> / <kbd>0</kbd></dt><dd>Acercar / alejar / 100 %</dd></div>
+        <div><dt><kbd>Espacio</kbd> + arrastrar</dt><dd>Desplazar el lienzo</dd></div>
+        <div><dt>Rueda · <kbd>Ctrl</kbd> + rueda</dt><dd>Desplazar · zoom centrado en el cursor</dd></div>
+        <div><dt><kbd>V</kbd> <kbd>H</kbd> <kbd>C</kbd></dt><dd>Mover · Mano · Comentario</dd></div>
+        <div><dt><kbd>N</kbd></dt><dd>Notas del expositor en otra ventana</dd></div>
+        <div><dt><kbd>F</kbd></dt><dd>Pantalla completa</dd></div>
+        <div><dt><kbd>Ctrl</kbd> <kbd>Z</kbd> / <kbd>⇧</kbd><kbd>Ctrl</kbd><kbd>Z</kbd></dt><dd>Deshacer / rehacer (en el editor educativo)</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="small-screen" id="smallScreen">
+    <p><b>Figma Lab Studio</b> está pensado para pantallas de ordenador.</p>
+    <p>En móvil, abre la <a href="../">versión póster</a>, que tiene el mismo contenido.</p>
+    <button type="button" class="ui-btn ui-btn--blue" id="smallContinue">Continuar de todos modos</button>
+  </div>
+  <noscript><p class="noscript">Esta experiencia necesita JavaScript.</p></noscript>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="js/data.js?v=1"></script>
+  <script src="js/activities.js?v=1"></script>
+  <script src="js/experiences.js?v=1"></script>
+  <script src="js/logo3d.js?v=1"></script>
+  <script src="js/studio.js?v=1"></script>
+</body>
+</html>
