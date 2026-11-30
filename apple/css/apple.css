@@ -333,3 +333,5 @@ body > .toast { background: rgba(29,29,31,.86); color: #F5F5F7; -webkit-backdrop
 /* La pila 3D ocupa la misma altura que el panel de capas */
 .ap .l3d { align-items: stretch; }
 .ap .l3d__stage { height: auto; min-height: 540px; }
+/* Botón para reiniciar el cuestionario, siempre visible */
+.q-top .q-reset { margin-left: 8px; }

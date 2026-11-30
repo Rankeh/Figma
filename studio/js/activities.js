@@ -1078,6 +1078,7 @@
         <span class="q-count">Pregunta ${i + 1} de ${QUIZ.length}</span>
         <div class="q-bar" aria-hidden="true"><i style="width:${((i + (answered ? 1 : 0)) / QUIZ.length) * 100}%"></i></div>
         <span class="q-score">${score} ${score === 1 ? 'acierto' : 'aciertos'}</span>
+        <button type="button" class="btn btn--ghost btn--sm q-reset" id="quizReset" title="Borrar las respuestas y volver a la primera pregunta">${icon('i-reset')}Reiniciar</button>
       </div>
       <h3 class="q-question" id="quizQ">${esc(q.q)}</h3>
       <div class="q-options" role="group" aria-labelledby="quizQ">
@@ -1101,6 +1102,11 @@
       renderQuiz(false);
       const n = $('#quizNext'); if (n) n.focus();
     }));
+    // Reiniciar en cualquier momento, sin tener que terminar el cuestionario
+    $('#quizReset').addEventListener('click', () => {
+      if (!qs.answers.some((a) => a !== undefined && a !== null)) return;
+      state.quiz = { index: 0, answers: [] }; save(); renderQuiz(true); toast('Cuestionario reiniciado.');
+    });
     const nextBtn = $('#quizNext');
     if (nextBtn) nextBtn.addEventListener('click', () => { qs.index = i + 1; save(); renderQuiz(true); });
     if (focus && !answered) { const f = $('[data-opt]', box); if (f) f.focus({ preventScroll: true }); }
