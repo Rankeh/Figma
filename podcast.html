@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Podcast de preparación · Figma Lab</title>
+  <meta name="description" content="Podcast de unos 30 minutos para preparar la clase sobre Figma con la web Figma Lab.">
+  <meta name="theme-color" content="#0B0B0F">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <style>
+    /* Estilos propios del reproductor (misma identidad que Figma Lab) */
+    :root {
+      --orange: #F24E1E; --coral: #FF7262; --purple: #A259FF; --blue: #1ABCFE; --green: #0ACF83;
+      --bg: #0B0B0F; --bg-2: #101016; --surface: #16161D; --surface-2: #1E1E27; --surface-3: #282833;
+      --line: rgba(255,255,255,.08); --line-2: rgba(255,255,255,.14);
+      --text: #F4F4F7; --muted: #A3A3B3; --faint: #6E6E80;
+      --font: "Inter", "Segoe UI Variable", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      --mono: "SF Mono", "Cascadia Code", Consolas, monospace;
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(50rem 26rem at 90% -10%, rgba(162,89,255,.14), transparent 60%), var(--bg); color: var(--text); font: 16px/1.5 var(--font); min-height: 100vh; }
+    button, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 16px 140px; }
+    header.top { display: flex; align-items: center; gap: 12px; justify-content: space-between; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); text-decoration: none; }
+    .mark { display: grid; grid-template-columns: repeat(2, 11px); gap: 3px; }
+    .mark i { width: 11px; height: 11px; display: block; }
+    .mark i:nth-child(1) { background: var(--orange); border-radius: 3px; } .mark i:nth-child(2) { background: var(--purple); border-radius: 50%; }
+    .mark i:nth-child(3) { background: var(--blue); border-radius: 50%; } .mark i:nth-child(4) { background: var(--green); border-radius: 3px; }
+    .brand b { color: var(--purple); }
+    .links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .links a { color: var(--muted); text-decoration: none; font-size: 14px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line-2); }
+    .links a:hover { color: var(--text); }
+
+    .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; margin: 36px 0 28px; }
+    .cover { width: 168px; aspect-ratio: 1; border-radius: 28px; position: relative; overflow: hidden;
+      background: conic-gradient(from 200deg, var(--orange), var(--coral), var(--purple), var(--blue), var(--green), var(--orange)); box-shadow: 0 24px 48px -24px rgba(162,89,255,.7); }
+    .cover::after { content: ""; position: absolute; inset: 10px; border-radius: 20px; background: rgba(11,11,15,.82); }
+    .cover span { position: absolute; inset: 0; display: grid; place-items: center; z-index: 1; text-align: center; font-weight: 800; letter-spacing: -.03em; line-height: 1.05; font-size: 24px; }
+    .cover small { display: block; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: 6px; }
+    .kicker { font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+    h1 { margin: 0; font-size: clamp(28px, 4.5vw, 46px); line-height: 1.05; letter-spacing: -.03em; }
+    h1 em { font-style: normal; color: var(--purple); }
+    .lead { color: var(--muted); margin: 10px 0 0; max-width: 620px; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .chip { font-size: 13px; padding: 4px 10px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+    .chip.g { color: var(--green); background: rgba(10,207,131,.1); }
+
+    .notice { display: flex; gap: 10px; padding: 12px 14px; border-radius: 12px; background: rgba(26,188,254,.08); border: 1px solid rgba(26,188,254,.25); font-size: 14px; margin-bottom: 20px; }
+    .notice.warn { background: rgba(255,114,98,.08); border-color: rgba(255,114,98,.4); }
+
+    .settings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+    .settings label { display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); }
+    .settings select { padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-2); min-width: 0; }
+    .who { display: inline-flex; align-items: center; gap: 6px; }
+    .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+    .dot.L { background: var(--purple); } .dot.M { background: var(--blue); }
+
+    .layout { display: grid; grid-template-columns: 280px 1fr; gap: 20px; align-items: start; }
+    .chapters { position: sticky; top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px; }
+    .chapters p { margin: 6px 8px 8px; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+    .chapters ol { list-style: none; margin: 0; padding: 0; counter-reset: c; }
+    .chapters button { width: 100%; display: flex; gap: 10px; align-items: baseline; text-align: left; padding: 8px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 14px; }
+    .chapters button:hover { background: var(--surface-2); color: var(--text); }
+    .chapters button.on { background: rgba(162,89,255,.14); color: var(--text); font-weight: 600; }
+    .chapters button small { font-family: var(--mono); font-size: 11px; color: var(--faint); flex: none; width: 34px; }
+    .chapters button.done small { color: var(--green); }
+
+    .transcript section { margin-bottom: 26px; }
+    .transcript h2 { font-size: 20px; margin: 0 0 12px; letter-spacing: -.01em; display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+    .transcript h2 small { font-size: 12px; font-weight: 500; color: var(--faint); font-family: var(--mono); white-space: nowrap; }
+    .line { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: background .2s, border-color .2s; }
+    .line:hover { background: var(--surface); }
+    .line b { font-size: 13px; display: inline-flex; gap: 6px; align-items: center; height: 24px; }
+    .line.L b { color: #C9A3FF; } .line.M b { color: #7FD8FF; }
+    .line p { margin: 0; color: #D6D6E0; }
+    .line.on { background: var(--surface); border-color: var(--line-2); }
+    .line.on.L { border-color: rgba(162,89,255,.6); } .line.on.M { border-color: rgba(26,188,254,.6); }
+    .line.on p { color: #fff; }
+    .line .s.cur { background: rgba(255,255,255,.12); border-radius: 4px; box-shadow: 0 0 0 2px rgba(255,255,255,.12); }
+
+    /* Reproductor fijo inferior */
+    .player { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(16,16,22,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line-2); z-index: 10; }
+    .player__in { max-width: 1100px; margin: 0 auto; padding: 12px 16px 14px; display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; }
+    .ctrls { display: flex; align-items: center; gap: 8px; }
+    .ctrl { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-2); background: var(--surface); display: grid; place-items: center; }
+    .ctrl:hover { background: var(--surface-3); }
+    .ctrl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .play { width: 54px; height: 54px; background: var(--text); color: var(--bg); border: 0; }
+    .play:hover { background: #fff; }
+    .play svg { width: 22px; height: 22px; fill: currentColor; }
+    .now { min-width: 0; }
+    .now__t { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .now__s { font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar { position: relative; height: 6px; border-radius: 99px; background: var(--surface-3); margin-top: 8px; cursor: pointer; }
+    .bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--orange), var(--purple), var(--blue), var(--green)); background-size: 1100px 100%; }
+    .times { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--faint); margin-top: 4px; }
+    .speed { padding: 8px 10px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line-2); font-size: 14px; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+      .cover { width: 120px; border-radius: 22px; } .cover span { font-size: 18px; }
+      .settings { grid-template-columns: 1fr; }
+      .layout { grid-template-columns: 1fr; }
+      .chapters { position: static; }
+      .line { grid-template-columns: 1fr; gap: 2px; }
+      .player__in { grid-template-columns: 1fr; gap: 8px; }
+      .ctrls { justify-content: center; }
+      .speedwrap { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Figma<b>Lab</b></a>
+      <nav class="links" aria-label="Enlaces">
+        <a href="./">Abrir la presentación</a>
+        <a href="PODCAST_GUION.md">Guion en texto</a>
+        <a href="GUION_EXPOSICION.md">Guion de la exposición</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="cover" aria-hidden="true"><span><div>Figma<br>Lab<small>Podcast</small></div></span></div>
+      <div>
+        <p class="kicker">Preparación de la exposición</p>
+        <h1>Cómo dar la clase de <em>Figma</em> sin quedarte en blanco</h1>
+        <p class="lead">Lucía y Marcos repasan, capítulo a capítulo, qué decir, qué analogías usar, qué preguntar a la clase y qué pulsar en la web.</p>
+        <div class="meta"><span class="chip g" id="duration">≈ 30 min</span><span class="chip">12 capítulos</span><span class="chip">2 voces</span></div>
+      </div>
+    </section>
+
+    <p class="notice" id="voiceNotice" role="status">La voz la genera tu propio navegador (síntesis de voz). En Chrome y Edge para Windows y en Android suele sonar más natural. Mantén la pantalla encendida mientras escuchas: si el móvil se bloquea, el audio puede pararse.</p>
+
+    <div class="settings">
+      <label><span class="who"><span class="dot L"></span>Voz de Lucía</span><select id="voiceL"></select></label>
+      <label><span class="who"><span class="dot M"></span>Voz de Marcos</span><select id="voiceM"></select></label>
+      <label>Velocidad
+        <select id="rate">
+          <option value="0.9">0,9× · más despacio</option>
+          <option value="1" selected>1× · normal</option>
+          <option value="1.1">1,1×</option>
+          <option value="1.2">1,2×</option>
+          <option value="1.35">1,35× · repaso rápido</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="layout">
+      <nav class="chapters" aria-label="Capítulos del podcast"><p>Capítulos</p><ol id="chapterList"></ol></nav>
+      <article class="transcript" id="transcript" aria-label="Transcripción"></article>
+    </div>
+  </div>
+
+  <div class="player" role="region" aria-label="Reproductor">
+    <div class="player__in">
+      <div class="ctrls">
+        <button class="ctrl" id="prevBtn" aria-label="Capítulo anterior"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 6l-9 6 9 6z"/></svg></button>
+        <button class="ctrl" id="backBtn" aria-label="Frase anterior"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <button class="ctrl play" id="playBtn" aria-label="Reproducir"><svg viewBox="0 0 24 24" id="playIcon"><path d="M7 4.5l12 7.5-12 7.5z"/></svg></button>
+        <button class="ctrl" id="fwdBtn" aria-label="Frase siguiente"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button class="ctrl" id="nextBtn" aria-label="Capítulo siguiente"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 6l9 6-9 6z"/></svg></button>
+      </div>
+      <div class="now">
+        <div class="now__t" id="nowTitle">Bienvenida</div>
+        <div class="now__s" id="nowLine">Pulsa reproducir para empezar</div>
+        <div class="bar" id="bar" role="slider" aria-label="Posición" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"><i id="barFill"></i></div>
+        <div class="times"><span id="tNow">0:00</span><span id="tLeft">-30:00</span></div>
+      </div>
+      <div class="speedwrap"><button class="speed" id="speedBtn" aria-label="Cambiar velocidad">1×</button></div>
+    </div>
+  </div>
+
+  <script src="js/podcast-data.js"></script>
+  <script>
+  /* =====================================================================
+     Reproductor del podcast con la Web Speech API (speechSynthesis).
+     - El guion se divide en frases cortas: Chrome corta las locuciones largas.
+     - Pausar = cancelar y recordar la frase; reanudar = volver a decirla.
+       (pause/resume no es fiable en Android).
+     - La posición se guarda en localStorage.
+     ===================================================================== */
+  (function () {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const DATA = window.PODCAST;
+    const synth = window.speechSynthesis;
+    const KEY = 'figmaLab.podcast.v1';
+    const WPM = 165; // palabras por minuto estimadas a velocidad 1×
+
+    // ---- Construye la lista plana de frases ----
+    const items = []; // {ch, line, s, speaker, text, words}
+    const lines = []; // {ch, speaker, text, first}
+    DATA.chapters.forEach((ch, ci) => {
+      ch.lines.forEach(([speaker, text]) => {
+        const li = lines.length;
+        lines.push({ ch: ci, speaker, first: items.length });
+        const sentences = text.match(/[^.!?¿¡]*[¿¡]?[^.!?]*[.!?]+|[^.!?]+$/g) || [text];
+        sentences.map((s) => s.trim()).filter(Boolean).forEach((s, si) => {
+          items.push({ ch: ci, line: li, s: si, speaker, text: s, words: s.split(/\s+/).length });
+        });
+      });
+    });
+    const wordsBefore = []; let acc = 0;
+    items.forEach((it, i) => { wordsBefore[i] = acc; acc += it.words; });
+    const TOTAL_WORDS = acc;
+    const chapterFirst = DATA.chapters.map((_, ci) => items.findIndex((it) => it.ch === ci));
+
+    // ---- Estado ----
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { /* sin guardado */ }
+    let idx = Math.min(saved.idx || 0, items.length - 1);
+    let rate = saved.rate || 1;
+    let playing = false;
+    let token = 0; // invalida callbacks de locuciones canceladas
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ idx, rate, vL: $('#voiceL').value, vM: $('#voiceM').value })); } catch (e) { /* nada */ } };
+
+    // ---- Transcripción y capítulos ----
+    const fmt = (min) => { const s = Math.max(0, Math.round(min * 60)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+    const minutesAt = (i) => wordsBefore[i] / (WPM * rate);
+    function chapterMinutes(ci) {
+      const a = chapterFirst[ci]; const b = ci + 1 < chapterFirst.length ? chapterFirst[ci + 1] : items.length;
+      return ((b < items.length ? wordsBefore[b] : TOTAL_WORDS) - wordsBefore[a]) / (WPM * rate);
+    }
+    function build() {
+      const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+      $('#transcript').innerHTML = DATA.chapters.map((ch, ci) => `
+        <section id="ch${ci}"><h2>${ci + 1}. ${esc(ch.title)}<small>${fmt(minutesAt(chapterFirst[ci]))} · ${Math.round(chapterMinutes(ci))} min</small></h2>
+        ${lines.map((ln, li) => ln.ch !== ci ? '' : `<div class="line ${ln.speaker}" data-line="${li}"><b><span class="dot ${ln.speaker}"></span>${DATA.hosts[ln.speaker]}</b><p>${
+          items.filter((it) => it.line === li).map((it) => `<span class="s" data-i="${items.indexOf(it)}">${esc(it.text)}</span>`).join(' ')
+        }</p></div>`).join('')}</section>`).join('');
+      $('#chapterList').innerHTML = DATA.chapters.map((ch, ci) => `<li><button data-ch="${ci}"><small>${fmt(minutesAt(chapterFirst[ci]))}</small>${esc(ch.title)}</button></li>`).join('');
+      $('#duration').textContent = '≈ ' + Math.round(TOTAL_WORDS / (WPM * rate)) + ' min a ' + String(rate).replace('.', ',') + '×';
+    }
+
+    function render(scroll) {
+      const it = items[idx];
+      document.querySelectorAll('.line.on').forEach((e) => e.classList.remove('on'));
+      document.querySelectorAll('.s.cur').forEach((e) => e.classList.remove('cur'));
+      const lineEl = document.querySelector(`[data-line="${it.line}"]`);
+      if (lineEl) { lineEl.classList.add('on'); if (scroll) lineEl.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+      const sEl = document.querySelector(`.s[data-i="${idx}"]`); if (sEl) sEl.classList.add('cur');
+      document.querySelectorAll('[data-ch]').forEach((b) => {
+        const c = Number(b.dataset.ch); b.classList.toggle('on', c === it.ch); b.classList.toggle('done', c < it.ch);
+      });
+      $('#nowTitle').textContent = (it.ch + 1) + '. ' + DATA.chapters[it.ch].title;
+      $('#nowLine').textContent = DATA.hosts[it.speaker] + ': ' + it.text;
+      const pct = (wordsBefore[idx] / TOTAL_WORDS) * 100;
+      $('#barFill').style.width = pct + '%';
+      $('#bar').setAttribute('aria-valuenow', String(Math.round(pct)));
+      $('#tNow').textContent = fmt(minutesAt(idx));
+      $('#tLeft').textContent = '-' + fmt(TOTAL_WORDS / (WPM * rate) - minutesAt(idx));
+      $('#playIcon').innerHTML = playing ? '<path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="3"/>' : '<path d="M7 4.5l12 7.5-12 7.5z"/>';
+      $('#playBtn').setAttribute('aria-label', playing ? 'Pausar' : 'Reproducir');
+      $('#speedBtn').textContent = String(rate).replace('.', ',') + '×';
+      if ('mediaSession' in navigator) {
+        try { navigator.mediaSession.metadata = new MediaMetadata({ title: DATA.chapters[it.ch].title, artist: 'Figma Lab · Podcast', album: 'Preparación de la exposición' }); } catch (e) { /* nada */ }
+      }
+    }
+
+    // ---- Voces ----
+    let voices = [];
+    const FEMALE = /helena|laura|elvira|luc[ií]a|m[oó]nica|paulina|sabina|dalia|marisol|ximena|elena|carmen|isabel|female|mujer|esperanza|paloma|camila|valentina|irene|triana|abril|vera/i;
+    const MALE = /pablo|[aá]lvaro|jorge|ra[uú]l|diego|carlos|enrique|juan|male|hombre|gerardo|jorge|dario|tom[aá]s|alonso|arnau|saul|teo|jose|andr[eé]s|lorenzo/i;
+    const score = (v) => (/^es[-_]ES/i.test(v.lang) ? 30 : 10) + (/natural|online|neural|premium|enhanced/i.test(v.name) ? 20 : 0) + (/google/i.test(v.name) ? 8 : 0) + (v.localService ? 0 : 2);
+    function loadVoices() {
+      voices = synth ? synth.getVoices().filter((v) => /^es/i.test(v.lang)) : [];
+      voices.sort((a, b) => score(b) - score(a));
+      const opts = voices.map((v, i) => `<option value="${i}">${v.name} (${v.lang})</option>`).join('') || '<option value="">Voz por defecto</option>';
+      $('#voiceL').innerHTML = opts; $('#voiceM').innerHTML = opts;
+      if (!voices.length) {
+        const n = $('#voiceNotice');
+        n.classList.add('warn');
+        n.textContent = synth ? 'No se han encontrado voces en español en este navegador. Prueba con Chrome o Edge, o instala una voz en español en la configuración de voz de tu sistema operativo. Mientras tanto se usará la voz por defecto.' : 'Tu navegador no admite síntesis de voz. Usa Chrome, Edge o Safari actualizados, o lee el guion en texto.';
+        return;
+      }
+      const pick = (re, avoid) => { const i = voices.findIndex((v, k) => re.test(v.name) && k !== avoid); return i; };
+      let l = pick(FEMALE, -1); if (l < 0) l = 0;
+      let m = pick(MALE, l); if (m < 0) m = voices.length > 1 ? (l === 0 ? 1 : 0) : l;
+      const find = (name) => voices.findIndex((v) => v.name === name);
+      if (saved.vLName && find(saved.vLName) >= 0) l = find(saved.vLName);
+      if (saved.vMName && find(saved.vMName) >= 0) m = find(saved.vMName);
+      $('#voiceL').value = String(l); $('#voiceM').value = String(m);
+    }
+    if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; } else loadVoices();
+    function persistVoices() {
+      const vl = voices[Number($('#voiceL').value)], vm = voices[Number($('#voiceM').value)];
+      saved.vLName = vl && vl.name; saved.vMName = vm && vm.name;
+      try { localStorage.setItem(KEY, JSON.stringify({ idx, rate, vLName: saved.vLName, vMName: saved.vMName })); } catch (e) { /* nada */ }
+    }
+
+    // ---- Reproducción ----
+    function speak() {
+      if (!synth) return;
+      const my = ++token;
+      const it = items[idx];
+      const u = new SpeechSynthesisUtterance(it.text);
+      const v = voices[Number($(it.speaker === 'L' ? '#voiceL' : '#voiceM').value)];
+      if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'es-ES';
+      const same = $('#voiceL').value === $('#voiceM').value;
+      u.pitch = same ? (it.speaker === 'L' ? 1.15 : 0.85) : 1; // si solo hay una voz, se distinguen por el tono
+      u.rate = rate;
+      u.onend = () => {
+        if (my !== token || !playing) return;
+        const pauseAfter = items[idx + 1] && items[idx + 1].line !== it.line ? 350 : 80; // pausa al cambiar de hablante
+        if (idx < items.length - 1) { idx++; render(true); persistPos(); setTimeout(() => { if (my === token && playing) speak(); }, pauseAfter); }
+        else { playing = false; render(false); }
+      };
+      u.onerror = (e) => { if (my === token && playing && e.error !== 'interrupted' && e.error !== 'canceled') { idx = Math.min(idx + 1, items.length - 1); speak(); } };
+      synth.speak(u);
+    }
+    function persistPos() { try { const d = JSON.parse(localStorage.getItem(KEY) || '{}'); d.idx = idx; d.rate = rate; localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) { /* nada */ } }
+    function play() { if (!synth) return; playing = true; synth.cancel(); render(true); speak(); }
+    function pause() { playing = false; token++; if (synth) synth.cancel(); render(false); persistPos(); }
+    function jump(i) {
+      idx = Math.max(0, Math.min(items.length - 1, i));
+      persistPos();
+      if (playing) { token++; synth.cancel(); render(true); setTimeout(speak, 60); } else render(true);
+    }
+    const curChapter = () => items[idx].ch;
+
+    $('#playBtn').addEventListener('click', () => (playing ? pause() : play()));
+    $('#backBtn').addEventListener('click', () => jump(idx - 1));
+    $('#fwdBtn').addEventListener('click', () => jump(idx + 1));
+    $('#prevBtn').addEventListener('click', () => {
+      const c = curChapter(); jump(idx > chapterFirst[c] + 1 ? chapterFirst[c] : chapterFirst[Math.max(0, c - 1)]);
+    });
+    $('#nextBtn').addEventListener('click', () => { const c = curChapter(); if (c < chapterFirst.length - 1) jump(chapterFirst[c + 1]); });
+    $('#chapterList').addEventListener('click', (e) => { const b = e.target.closest('[data-ch]'); if (b) jump(chapterFirst[Number(b.dataset.ch)]); });
+    $('#transcript').addEventListener('click', (e) => {
+      const s = e.target.closest('.s'); if (s) { jump(Number(s.dataset.i)); return; }
+      const l = e.target.closest('[data-line]'); if (l) jump(lines[Number(l.dataset.line)].first);
+    });
+    $('#bar').addEventListener('click', (e) => {
+      const r = e.currentTarget.getBoundingClientRect(); const target = ((e.clientX - r.left) / r.width) * TOTAL_WORDS;
+      let i = wordsBefore.findIndex((w) => w > target); jump(i < 0 ? items.length - 1 : Math.max(0, i - 1));
+    });
+    $('#bar').addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') jump(idx + 3); if (e.key === 'ArrowLeft') jump(idx - 3); });
+    function setRate(r) { rate = r; $('#rate').value = String(r); build(); render(false); persistPos(); if (playing) { token++; synth.cancel(); setTimeout(speak, 60); } }
+    $('#rate').addEventListener('change', (e) => setRate(Number(e.target.value)));
+    const RATES = [0.9, 1, 1.1, 1.2, 1.35];
+    $('#speedBtn').addEventListener('click', () => setRate(RATES[(RATES.indexOf(rate) + 1) % RATES.length]));
+    ['#voiceL', '#voiceM'].forEach((s) => $(s).addEventListener('change', () => { persistVoices(); if (playing) { token++; synth.cancel(); setTimeout(speak, 60); } }));
+
+    // Teclado: espacio = reproducir/pausar, flechas = frase anterior/siguiente
+    document.addEventListener('keydown', (e) => {
+      if (/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)) return;
+      if (e.key === ' ' && e.target.tagName !== 'BUTTON') { e.preventDefault(); playing ? pause() : play(); }
+      if (e.key === 'ArrowRight' && e.target.id !== 'bar') jump(idx + 1);
+      if (e.key === 'ArrowLeft' && e.target.id !== 'bar') jump(idx - 1);
+    });
+    if ('mediaSession' in navigator) {
+      try {
+        navigator.mediaSession.setActionHandler('play', play);
+        navigator.mediaSession.setActionHandler('pause', pause);
+        navigator.mediaSession.setActionHandler('previoustrack', () => $('#prevBtn').click());
+        navigator.mediaSession.setActionHandler('nexttrack', () => $('#nextBtn').click());
+      } catch (e) { /* no soportado */ }
+    }
+    // Chrome a veces se queda «pausado» tras cambiar de pestaña: se reanuda
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && playing && synth && !synth.speaking) { token++; speak(); } });
+    window.addEventListener('beforeunload', () => { if (synth) synth.cancel(); });
+
+    $('#rate').value = String(rate);
+    build();
+    render(false);
+    window.Podcast = { items, jump, play, pause };
+  })();
+  </script>
+</body>
+</html>

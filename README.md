@@ -39,22 +39,36 @@ Todas las rutas son relativas, así que no hace falta configurar nada más.
 
 ---
 
+## Podcast de preparación
+
+`podcast.html` es un podcast de unos 30 minutos para preparar la exposición. Lucía y Marcos repasan cada capítulo: qué decir, analogías, preguntas para la clase, qué pulsar en la web, respuestas del cuestionario y preguntas difíciles.
+
+- La voz la genera el navegador con la Web Speech API, sin servidores ni conexión. Cada presentador tiene una voz distinta.
+- Incluye capítulos, velocidad ajustable, transcripción resaltada mientras suena y memoria de la posición.
+- El guion completo en texto está en `PODCAST_GUION.md`.
+- En Chrome y Edge para Windows, y en Android, las voces en español suelen sonar más naturales. En el móvil, mantén la pantalla encendida.
+
+---
+
 ## Estructura
 
 ```
 figma-lab/
 ├── index.html              # Estructura semántica: 20 diapositivas, índice, panel del expositor
+├── podcast.html            # Reproductor del podcast de preparación
 ├── css/
 │   └── styles.css          # Tokens de diseño, componentes, capítulos y responsive
 ├── js/
-│   └── app.js              # Navegación, expositor, guardado y todas las actividades
+│   ├── app.js              # Navegación, expositor, guardado y todas las actividades
+│   └── podcast-data.js     # Guion del podcast (lo usa podcast.html)
 ├── assets/
 │   ├── favicon.svg
 │   └── img/
 │       ├── avatar.svg      # Avatar de ejemplo
 │       └── paisaje.svg     # Ilustración usada como «imagen» en las maquetas
 ├── README.md
-└── GUION_EXPOSICION.md     # Guion completo para el expositor
+├── GUION_EXPOSICION.md     # Guion completo para el expositor
+└── PODCAST_GUION.md        # Transcripción del podcast
 ```
 
 ---
