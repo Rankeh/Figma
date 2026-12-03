@@ -94,6 +94,7 @@ Página de narrativa con scroll inspirada en el lenguaje visual de las páginas 
   - Las flechas ← → avanzan parada a parada, también dentro de las escenas fijas.
   - El modo presentación (M o «Presentar») activa también ↑ ↓, Espacio y Av Pág.
   - F pone pantalla completa y N abre las notas del expositor, con la siguiente parada y un cronómetro.
+- **Sonido:** efectos generados en el navegador con Web Audio (`apple/js/sound.js`, sin archivos de audio): clic en los botones, acierto y fallo en el cuestionario y las actividades, fanfarria al terminar un reto y un barrido al cambiar de parada con las flechas. El botón del altavoz o la tecla S lo silencian y se recuerda.
 - **Accesibilidad y rendimiento:** con `prefers-reduced-motion` no hay escenas fijas ni animaciones de scroll. Sin WebGL se muestra un logotipo SVG. El 3D solo se dibuja mientras el hero está en pantalla.
 
 Reutiliza el código de Studio (`studio/js`, `studio/vendor`). Para regenerarla: `cd apple && python3 tools/build.py`.

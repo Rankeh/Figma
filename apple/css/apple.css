@@ -96,6 +96,10 @@ body[data-nav="light"] .gnav { background: rgba(250,250,252,.8); color: #1D1D1F;
 .gnav__icon { width: 32px; height: 32px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; opacity: .8; }
 .gnav__icon:hover { opacity: 1; background: rgba(127,127,127,.15); }
 .gnav__icon .ic { width: 16px; height: 16px; }
+.gnav__sound .snd-off { display: none; }
+.gnav__sound.is-muted .snd-on { display: none; }
+.gnav__sound.is-muted .snd-off { display: inline; }
+.gnav__sound.is-muted { opacity: .5; }
 .gnav__progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; }
 .gnav__progress i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #F24E1E, #A259FF, #1ABCFE, #0ACF83); }
 body.is-presenting .gnav { transform: translateY(-100%); }
